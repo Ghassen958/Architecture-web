@@ -1,0 +1,43 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">ESPACE DE TRAVAIL</div>
+    <h1>Kanban</h1>
+    <p>Organisez vos tâches par statut.</p>
+  </div>
+</div>
+@if (ws.error() || error()) {
+  <div class="alert" role="alert">{{ error() || ws.error() }}</div>
+}
+@if (notice()) {
+  <div class="notice" role="status">{{ notice() }}</div>
+}
+@if (ws.loading() || saving()) {
+  <div class="loading" role="status">Enregistrement ou chargement…</div>
+}
+<div class="kanban-grid">
+  @for (column of columns(); track column.id) {
+    <section class="card panel kanban-column" [class.drag-over]="draggingOver() === column.id"
+      (dragover)="dragOver($event, column.id)" (dragleave)="draggingOver.set(null)"
+      (drop)="drop($event, column.id)">
+      <div class="panel-heading">
+        <h2>{{ column.label }}</h2><span class="nav-count">{{ column.tasks.length }}</span>
+      </div>
+      @for (task of column.tasks; track task.id) {
+        <article class="kanban-card" [draggable]="!saving()" (dragstart)="dragStart($event, task.id)"
+          (dragend)="draggingOver.set(null)">
+          <strong>{{ task.name }}</strong>
+          <small>{{ projectName(task.projectId) }}</small>
+          <label>
+            <select [attr.aria-label]="'Statut de ' + task.name" [disabled]="saving()" (change)="selectStatus($event, task.id)">
+              @for (option of statuses; track option.id) {
+                <option [value]="option.id" [selected]="option.id === (task.status || 'todo')">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+        </article>
+      } @empty {
+        <p class="muted">Déposez une tâche ici.</p>
+      }
+    </section>
+  }
+</div>

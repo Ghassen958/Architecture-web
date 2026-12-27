@@ -1,0 +1,72 @@
+<div class="app-shell">
+  @if (menu()) {
+    <button class="scrim" aria-label="Fermer le menu" (click)="menu.set(false)"></button>
+  }
+  <aside class="sidebar" [class.open]="menu()">
+    <a class="brand" routerLink="/dashboard" (click)="menu.set(false)">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i></span>
+      <span>Mosaic<small>WORKSPACE</small></span>
+    </a>
+    <div class="side-label">ESPACE DE TRAVAIL</div>
+    <nav aria-label="Navigation principale">
+      @for (link of links.slice(0, 4); track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menu.set(false)">
+          <app-icon [name]="link.icon" /><span>{{ link.label }}</span>
+          @if (link.path === '/tasks' && workspace.tasks().length) {
+            <small class="nav-count">{{ workspace.tasks().length }}</small>
+          }
+        </a>
+      }
+      <div class="side-label nav-label">ÉQUIPE</div>
+      @for (link of links.slice(4); track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="menu.set(false)">
+          <app-icon [name]="link.icon" /><span>{{ link.label }}</span>
+        </a>
+      }
+    </nav>
+    <div class="side-bottom">
+      <a class="profile-link" routerLink="/profile" routerLinkActive="active" (click)="menu.set(false)">
+        <span class="avatar">{{ initials() }}</span>
+        <span class="person">{{ session.account()?.name }}<small>Mon profil</small></span>
+        <app-icon name="chevron" />
+      </a>
+      <button class="logout" (click)="logout()"><app-icon name="logout" /> Déconnexion</button>
+    </div>
+  </aside>
+  <div class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu icon-btn" aria-label="Ouvrir le menu" (click)="menu.set(true)"><app-icon name="menu" /></button>
+      <div class="breadcrumb"><span>Espace de travail</span><app-icon name="chevron" /><strong>{{ title() }}</strong></div>
+      <div class="top-actions">
+        <button #searchTrigger class="search-trigger" (click)="openSearch()" aria-label="Rechercher dans l’espace de travail">
+          <app-icon name="search" /><span>Rechercher</span><kbd>Ctrl K</kbd>
+        </button>
+        <a class="avatar top-avatar" routerLink="/profile" aria-label="Mon profil">{{ initials() }}</a>
+      </div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+  @if (searchOpen()) {
+    <div class="modal-backdrop search-backdrop" (click)="closeSearch()">
+      <section class="search-dialog card" role="dialog" aria-modal="true" aria-label="Recherche" (click)="$event.stopPropagation()" (keydown)="trapSearchFocus($event)">
+        <div class="search-dialog-input">
+          <app-icon name="search" />
+          <input #searchInput placeholder="Rechercher un projet ou une tâche…" [value]="searchText()" (input)="updateSearch($event)" aria-label="Recherche" />
+          <button class="search-close" (click)="closeSearch()" aria-label="Fermer la recherche">Échap</button>
+        </div>
+        <div class="search-results">
+          <div class="eyebrow">{{ searchText().trim() ? 'RÉSULTATS' : 'PROJETS CONNUS' }}</div>
+          @for (result of results(); track result.id) {
+            <button class="search-result" (click)="goToResult(result)">
+              <span class="mini-icon blue"><app-icon [name]="result.icon" /></span>
+              <span><strong>{{ result.label }}</strong><small>{{ result.kind }}</small></span>
+              <app-icon name="arrow" />
+            </button>
+          } @empty {
+            <p class="muted search-empty">Aucun résultat dans les projets chargés.</p>
+          }
+        </div>
+      </section>
+    </div>
+  }
+</div>

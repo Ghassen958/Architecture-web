@@ -1,0 +1,132 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">ESPACE DE TRAVAIL</div>
+    <h1>{{ title() }}</h1>
+    <p>{{ descriptions[page()] }}</p>
+  </div>
+  <div class="heading-actions">
+    @if (page() === 'projects') {
+      <button class="secondary" (click)="show('openProject')">Ouvrir par ID</button
+      ><button class="primary" (click)="show('createProject')">
+        <app-icon name="plus" /> Nouveau projet
+      </button>
+    }
+    @if (page() === 'tasks') {
+      <button class="primary" [disabled]="!ws.projects().length" (click)="show('createTask')">
+        <app-icon name="plus" /> Nouvelle tâche
+      </button>
+    }
+  </div>
+</div>
+@if (notice()) {
+  <div class="notice" role="status">
+    {{ notice() }}
+    <button class="icon-btn" aria-label="Fermer" (click)="notice.set('')">
+      <app-icon name="close" />
+    </button>
+  </div>
+}
+@if (ws.error()) {
+  <div class="alert" role="alert">
+    {{ ws.error() }} <button class="text-btn" (click)="ws.refresh()">Réessayer</button>
+  </div>
+}
+@if (ws.loading()) {
+  <div class="loading" role="status">Chargement des données…</div>
+}
+@if (page() === 'projects' || page() === 'tasks' || page() === 'users' || page() === 'tags') {
+  <div class="toolbar">
+    <label class="search-box"
+      ><app-icon name="search" /><input
+        [placeholder]="'Rechercher…'"
+        [value]="searchText()"
+        (input)="inputSearch($event)"
+    /></label>
+    @if (page() === 'projects') {
+      <div class="segmented">
+        <button [class.chosen]="view() === 'cards'" aria-label="Cartes" (click)="view.set('cards')">
+          <app-icon name="cards" /></button
+        ><button
+          [class.chosen]="view() === 'table'"
+          aria-label="Tableau"
+          (click)="view.set('table')"
+        >
+          <app-icon name="table" />
+        </button>
+      </div>
+    }
+    @if (page() === 'tasks') {
+      <select aria-label="Filtrer par projet" (change)="chooseFilter($event)">
+        <option value="">Tous les projets</option>
+        @for (p of ws.projects(); track p.id) {
+          <option [value]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    }
+  </div>
+}
+@if (page() === 'tasks') {
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tâche</th>
+          <th>Projet</th>
+          <th>Tag</th>
+          <th>Affectation</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of tasks(); track t.id) {
+          <tr>
+            <td>
+              <strong>{{ t.name }}</strong>
+            </td>
+            <td>{{ projectName(t.projectId) }}</td>
+            <td>
+              <span class="chip">{{ tagName(t.tagId) }}</span>
+            </td>
+            <td>{{ userName(t.assignedUserId) }}</td>
+            <td><button class="text-btn" (click)="selectTask(t)">Détails</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (!tasks().length) {
+      <div class="empty-small">
+        Aucune tâche affichée. Ouvrez un projet pour charger ses tâches.
+      </div>
+    }
+  </div>
+  @if (selectedTask(); as t) {
+    <section class="card panel recent">
+      <div class="panel-heading">
+        <h2>{{ t.name }}</h2>
+        <button class="icon-btn" aria-label="Fermer les détails" (click)="selectedTask.set(null)">
+          <app-icon name="close" />
+        </button>
+      </div>
+      <p>Projet · {{ projectName(t.projectId) }}</p>
+      <p>Tag · {{ tagName(t.tagId) }}</p>
+      <p>Affectation · {{ userName(t.assignedUserId) }}</p>
+      <p class="footnote">Identifiant · {{ t.id }}</p>
+      <div class="heading-actions">
+        <button class="secondary" (click)="manage('editTask', t)">Modifier</button>
+        <button class="danger-btn" (click)="manage('deleteTask', t)">Supprimer</button>
+      </div>
+    </section>
+  }
+}
+@if (modal()) {
+  <app-dialog
+    [title]="modalTitle()"
+    [fields]="fields()"
+    [busy]="busy()"
+    [error]="error()"
+    [description]="deleteDescription()"
+    [confirmLabel]="modal().startsWith('delete') ? 'Supprimer' : 'Valider'"
+    (closed)="modal.set('')"
+    (saved)="save($event)"
+  />
+}

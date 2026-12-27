@@ -1,0 +1,19 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-22.04"
+  config.vm.box_check_update = false
+  config.vm.hostname = "mosaic-demo"
+  config.vm.network "forwarded_port", guest: 9090, host: 19090,
+    host_ip: "127.0.0.1", auto_correct: false
+  config.vm.network "forwarded_port", guest: 22, host: 22222,
+    host_ip: "127.0.0.1", id: "ssh", auto_correct: true
+  config.vm.synced_folder ".", "/vagrant", mount_options: ["ro"]
+  config.vm.synced_folder "../microservice-demo-main", "/mnt/mosaic-source",
+    mount_options: ["ro"]
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "mosaic-demo-isolated"
+    vb.memory = 4096
+    vb.cpus = 2
+    vb.gui = false
+  end
+  config.vm.provision "shell", inline: "tr -d '\\r' < /vagrant/provision.sh | bash"
+end

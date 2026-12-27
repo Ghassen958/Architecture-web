@@ -1,0 +1,161 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">VUE D’ENSEMBLE</div>
+    <h1>Tableau de bord</h1>
+    <p>Une vue synthétique de votre espace de travail.</p>
+  </div>
+  <button class="secondary" [disabled]="ws.loading()" (click)="ws.refresh()"><app-icon name="refresh" /> {{ ws.loading() ? 'Chargement…' : 'Actualiser' }}</button>
+</div>
+<section class="welcome-banner">
+  <div class="welcome-copy">
+    <div class="banner-kicker"><span></span> ESPACE PERSONNEL</div>
+    <h2>Bonjour {{ session.account()?.name }}</h2>
+    <p>Retrouvez vos projets et vos tâches au même endroit.</p>
+    <a class="banner-link" routerLink="/projects">Explorer les projets <app-icon name="arrow" /></a>
+  </div>
+  <div class="banner-illustration" aria-hidden="true">
+    <svg viewBox="0 0 340 190" fill="none">
+      <defs>
+        <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#648FFF" />
+          <stop offset="1" stop-color="#405DD4" />
+        </linearGradient>
+      </defs>
+      <circle cx="185" cy="92" r="80" fill="#809CFF" opacity=".12" />
+      <circle cx="185" cy="92" r="65" stroke="#A9C1FF" opacity=".28" />
+      <g transform="translate(70 30) rotate(-7 96 64)">
+        <rect width="195" height="125" rx="12" fill="url(#panel)" stroke="#A8BDFF" />
+        <path d="M0 25h195" stroke="#AEC2FF" opacity=".65" />
+        <circle cx="13" cy="13" r="3" fill="#D1E1FF" />
+        <circle cx="23" cy="13" r="3" fill="#A8BEFF" />
+        <circle cx="33" cy="13" r="3" fill="#89A8FF" />
+        <rect x="13" y="38" width="49" height="70" rx="5" fill="#304CB4" />
+        <rect x="72" y="38" width="49" height="70" rx="5" fill="#304CB4" />
+        <rect x="131" y="38" width="49" height="70" rx="5" fill="#304CB4" />
+        <g fill="#DBE6FF">
+          <rect x="19" y="45" width="37" height="19" rx="3" />
+          <rect x="19" y="70" width="37" height="25" rx="3" />
+          <rect x="78" y="45" width="37" height="26" rx="3" />
+          <rect x="137" y="45" width="37" height="20" rx="3" />
+        </g>
+        <g stroke="#7395EA" stroke-width="3" stroke-linecap="round">
+          <path d="M24 51h21m-21 6h13m-13 20h20m-20 6h15m44-31h22m-22 7h14m46-8h22m-22 7h12" />
+        </g>
+      </g>
+      <g transform="translate(245 110) rotate(9)">
+        <rect width="57" height="50" rx="10" fill="#79E3E6" />
+        <path
+          d="m15 25 9 9 18-20"
+          stroke="#126D92"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+      <path d="m42 63 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#9CCFFF" />
+      <circle cx="290" cy="41" r="4" fill="#A6C3FF" />
+    </svg>
+  </div>
+</section>
+@if (ws.error()) {
+  <div class="alert" role="alert">{{ ws.error() }}</div>
+}
+<div class="section-heading">
+  <div>
+    <div class="eyebrow">INDICATEURS</div>
+    <h2>Votre activité</h2>
+  </div>
+  <span class="subtle">Données des projets connus</span>
+</div>
+<div class="metrics">
+  @for (m of metrics(); track m.label) {
+    <a class="metric card" [routerLink]="m.link"
+      ><span class="metric-icon" [class]="'metric-icon ' + m.tone"
+        ><app-icon [name]="m.icon"
+      /></span>
+      <div class="metric-value">{{ m.value }}</div>
+      <div class="metric-label">{{ m.label }}</div>
+      <app-icon class="metric-arrow" name="chevron"
+    /></a>
+  }
+</div>
+<div class="section-heading">
+  <div><div class="eyebrow">KANBAN</div><h2>Statuts des tâches</h2></div>
+  <a class="text-link" routerLink="/kanban">Ouvrir le Kanban <app-icon name="arrow" /></a>
+</div>
+<div class="metrics status-metrics">
+  @for (item of statusCounts(); track item.status) {
+    <a class="metric card" routerLink="/kanban">
+      <span [class]="'metric-icon ' + item.tone"><app-icon name="task" /></span>
+      <div class="metric-value">{{ item.count }}</div>
+      <div class="metric-label">{{ item.label }}</div>
+    </a>
+  }
+</div>
+<div class="dashboard-grid">
+  <section class="card panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Répartition des tâches</h2>
+        <p>Nombre de tâches par projet</p>
+      </div>
+      <span class="panel-icon"><app-icon name="chart" /></span>
+    </div>
+    @for (p of distribution(); track $index) {
+      <div class="bar-row">
+        <div>
+          <span>{{ p.name }}</span
+          ><strong>{{ p.count }}</strong>
+        </div>
+        <div class="bar-track"><span [style.width.%]="(p.count / max()) * 100"></span></div>
+      </div>
+    }
+    @if (!distribution().length) {
+      <div class="empty-small"><app-icon name="chart" /> Aucun projet chargé pour le moment.</div>
+    }
+  </section>
+  <section class="card panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Projets récents</h2>
+        <p>Derniers projets ouverts sur cet appareil</p>
+      </div>
+      <a class="text-link" routerLink="/projects">Voir tout <app-icon name="arrow" /></a>
+    </div>
+    @for (p of ws.projects().slice(0, 4); track p.id) {
+      <a class="list-item" routerLink="/projects" [queryParams]="{ q: p.name }"
+        ><span class="mini-icon blue"><app-icon name="folder" /></span
+        ><span
+          ><strong>{{ p.name }}</strong
+          ><small>{{ p.tags?.length || 0 }} tag(s)</small></span
+        ><app-icon name="chevron"
+      /></a>
+    }
+    @if (!ws.projects().length) {
+      <div class="empty-small">
+        <app-icon name="folder" /> Créez ou ouvrez un projet pour commencer.
+      </div>
+    }
+  </section>
+</div>
+<section class="card panel recent">
+  <div class="panel-heading">
+    <div>
+      <h2>Tâches chargées</h2>
+      <p>Vue des tâches de vos projets connus</p>
+    </div>
+    <a class="text-link" routerLink="/tasks">Voir tout <app-icon name="arrow" /></a>
+  </div>
+  @for (t of ws.tasks().slice(0, 5); track t.id) {
+    <div class="list-item">
+      <span class="mini-icon violet"><app-icon name="task" /></span
+      ><span
+        ><strong>{{ t.name }}</strong
+        ><small>{{ t.project?.name || projectName(t.projectId) }}</small></span
+      >
+    </div>
+  }
+  @if (!ws.tasks().length) {
+    <div class="empty-small"><app-icon name="task" /> Aucune tâche chargée.</div>
+  }
+</section>

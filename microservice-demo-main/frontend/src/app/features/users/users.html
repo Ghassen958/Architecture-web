@@ -1,0 +1,101 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">ESPACE DE TRAVAIL</div>
+    <h1>{{ title() }}</h1>
+    <p>{{ descriptions[page()] }}</p>
+  </div>
+  <div class="heading-actions">
+    @if (page() === 'projects') {
+      <button class="secondary" (click)="show('openProject')">Ouvrir par ID</button
+      ><button class="primary" (click)="show('createProject')">
+        <app-icon name="plus" /> Nouveau projet
+      </button>
+    }
+    @if (page() === 'tasks') {
+      <button class="primary" [disabled]="!ws.projects().length" (click)="show('createTask')">
+        <app-icon name="plus" /> Nouvelle tâche
+      </button>
+    }
+  </div>
+</div>
+@if (notice()) {
+  <div class="notice" role="status">
+    {{ notice() }}
+    <button class="icon-btn" aria-label="Fermer" (click)="notice.set('')">
+      <app-icon name="close" />
+    </button>
+  </div>
+}
+@if (ws.error()) {
+  <div class="alert" role="alert">
+    {{ ws.error() }} <button class="text-btn" (click)="ws.refresh()">Réessayer</button>
+  </div>
+}
+@if (ws.loading()) {
+  <div class="loading" role="status">Chargement des données…</div>
+}
+@if (page() === 'projects' || page() === 'tasks' || page() === 'users' || page() === 'tags') {
+  <div class="toolbar">
+    <label class="search-box"
+      ><app-icon name="search" /><input
+        [placeholder]="'Rechercher…'"
+        [value]="searchText()"
+        (input)="inputSearch($event)"
+    /></label>
+    @if (page() === 'projects') {
+      <div class="segmented">
+        <button [class.chosen]="view() === 'cards'" aria-label="Cartes" (click)="view.set('cards')">
+          <app-icon name="cards" /></button
+        ><button
+          [class.chosen]="view() === 'table'"
+          aria-label="Tableau"
+          (click)="view.set('table')"
+        >
+          <app-icon name="table" />
+        </button>
+      </div>
+    }
+    @if (page() === 'tasks') {
+      <select aria-label="Filtrer par projet" (change)="chooseFilter($event)">
+        <option value="">Tous les projets</option>
+        @for (p of ws.projects(); track p.id) {
+          <option [value]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    }
+  </div>
+}
+@if (page() === 'users') {
+  <div class="project-grid">
+    @for (u of users(); track u.id) {
+      <section class="card project-card">
+        <span class="avatar">{{ initials(u.name) }}</span>
+        <h2>{{ u.name }}</h2>
+        <p>{{ u.email || u.id }}</p>
+        <h3>Tâches affectées</h3>
+        @for (t of ws.tasks(); track t.id) {
+          @if (t.assignedUserId === u.id) {
+            <div class="list-item">{{ t.name }}</div>
+          }
+        }
+      </section>
+    }
+  </div>
+  @if (!users().length) {
+    <div class="empty card">Aucun membre connu.</div>
+  }
+  <p class="footnote">
+    La Gateway ne propose pas de répertoire utilisateur. Seuls le compte connecté et les membres
+    présents dans les réponses sont affichés.
+  </p>
+}
+@if (modal()) {
+  <app-dialog
+    [title]="modalTitle()"
+    [fields]="fields()"
+    [busy]="busy()"
+    [error]="error()"
+    (closed)="modal.set('')"
+    (saved)="save($event)"
+  />
+}

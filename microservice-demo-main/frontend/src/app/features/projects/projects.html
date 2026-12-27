@@ -1,0 +1,157 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">ESPACE DE TRAVAIL</div>
+    <h1>{{ title() }}</h1>
+    <p>{{ descriptions[page()] }}</p>
+  </div>
+  <div class="heading-actions">
+    @if (page() === 'projects') {
+      <button class="secondary" (click)="show('openProject')">Ouvrir par ID</button
+      ><button class="primary" (click)="show('createProject')">
+        <app-icon name="plus" /> Nouveau projet
+      </button>
+    }
+    @if (page() === 'tasks') {
+      <button class="primary" [disabled]="!ws.projects().length" (click)="show('createTask')">
+        <app-icon name="plus" /> Nouvelle tâche
+      </button>
+    }
+  </div>
+</div>
+@if (notice()) {
+  <div class="notice" role="status">
+    {{ notice() }}
+    <button class="icon-btn" aria-label="Fermer" (click)="notice.set('')">
+      <app-icon name="close" />
+    </button>
+  </div>
+}
+@if (ws.error()) {
+  <div class="alert" role="alert">
+    {{ ws.error() }} <button class="text-btn" (click)="ws.refresh()">Réessayer</button>
+  </div>
+}
+@if (ws.loading()) {
+  <div class="loading" role="status">Chargement des données…</div>
+}
+@if (page() === 'projects' || page() === 'tasks' || page() === 'users' || page() === 'tags') {
+  <div class="toolbar">
+    <label class="search-box"
+      ><app-icon name="search" /><input
+        [placeholder]="'Rechercher…'"
+        [value]="searchText()"
+        (input)="inputSearch($event)"
+    /></label>
+    @if (page() === 'projects') {
+      <div class="segmented">
+        <button [class.chosen]="view() === 'cards'" aria-label="Cartes" (click)="view.set('cards')">
+          <app-icon name="cards" /></button
+        ><button
+          [class.chosen]="view() === 'table'"
+          aria-label="Tableau"
+          (click)="view.set('table')"
+        >
+          <app-icon name="table" />
+        </button>
+      </div>
+    }
+    @if (page() === 'tasks') {
+      <select aria-label="Filtrer par projet" (change)="chooseFilter($event)">
+        <option value="">Tous les projets</option>
+        @for (p of ws.projects(); track p.id) {
+          <option [value]="p.id">{{ p.name }}</option>
+        }
+      </select>
+    }
+  </div>
+}
+@if (page() === 'projects') {
+  @if (view() === 'cards') {
+    <div class="project-grid">
+      @for (p of projects(); track p.id) {
+        <button class="card project-card" (click)="selectProject(p)">
+          <span class="metric-icon blue"><app-icon name="folder" /></span>
+          <h2>{{ p.name }}</h2>
+          <p>{{ p.tags?.length || 0 }} tag(s) · {{ taskCount(p.id) }} tâche(s)</p>
+          <span class="text-link">Voir le projet <app-icon name="arrow" /></span>
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Projet</th>
+            <th>Tags</th>
+            <th>Identifiant</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of projects(); track p.id) {
+            <tr>
+              <td>
+                <button class="text-btn" (click)="selectProject(p)">{{ p.name }}</button>
+              </td>
+              <td>{{ p.tags?.length || 0 }}</td>
+              <td>{{ p.id }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (!projects().length && !ws.loading()) {
+    <div class="card empty">
+      <app-icon name="folder" />
+      <h2>Aucun projet affiché</h2>
+      <p>Créez un projet ou ouvrez un projet existant avec son identifiant.</p>
+    </div>
+  }
+  @if (selected(); as p) {
+    <section class="card panel recent">
+      <div class="panel-heading">
+        <div>
+          <h2>{{ p.name }}</h2>
+          <p>{{ p.id }}</p>
+        </div>
+        <button class="icon-btn" aria-label="Fermer les détails" (click)="selected.set(null)">
+          <app-icon name="close" />
+        </button>
+      </div>
+      <div class="heading-actions">
+        <button class="secondary" (click)="manage('editProject', p)">Modifier</button>
+        <button class="danger-btn" (click)="manage('deleteProject', p)">Supprimer</button>
+      </div>
+      <h3>Tags associés</h3>
+      <div class="chips">
+        @for (t of p.tags || []; track t.id) {
+          <span class="chip">{{ t.name }}</span>
+        }
+      </div>
+      <h3>Tâches associées</h3>
+      @for (t of ws.tasks(); track t.id) {
+        @if (t.projectId === p.id) {
+          <div class="list-item">
+            <app-icon name="task" /><strong>{{ t.name }}</strong>
+          </div>
+        }
+      }
+    </section>
+  }
+  <p class="footnote">
+    Les projets ouverts sont mémorisés sur cet appareil. Supprimez leurs tâches avant de les supprimer.
+  </p>
+}
+@if (modal()) {
+  <app-dialog
+    [title]="modalTitle()"
+    [fields]="fields()"
+    [busy]="busy()"
+    [error]="error()"
+    [description]="deleteDescription()"
+    [confirmLabel]="modal().startsWith('delete') ? 'Supprimer' : 'Valider'"
+    (closed)="modal.set('')"
+    (saved)="save($event)"
+  />
+}

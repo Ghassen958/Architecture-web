@@ -1,0 +1,1566 @@
+[33mWARN[0m[0000] /opt/mosaic/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[33mWARN[0m[0000] /opt/mosaic/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+mysqldump: [Warning] Using a password on the command line interface can be insecure.
+Sauvegardes : 20261227-121459
+[33mWARN[0m[0000] /opt/mosaic/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[33mWARN[0m[0000] Docker Compose is configured to build using Bake, but buildx isn't installed 
+[1A[1B[0G[?25l
+[?25h[1A[0G[?25l
+[?25h[1A[0G[?25l
+[?25h[1A[0G[?25l
+[?25h[1A[0G[?25l
+[?25h[1A[0G[?25l[+] Building 0.0s (0/1)                                          docker:default
+[?25h[1A[0G[?25l[+] Building 0.1s (1/1)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[?25h[1A[1A[1A[0G[?25l[+] Building 0.4s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.1s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.5s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.3s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.7s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.4s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 0.8s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.6s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.0s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.8s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.1s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      0.9s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.3s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.0s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.4s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.2s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.6s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.3s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.7s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.5s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 1.9s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.6s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.0s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.8s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.2s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      1.9s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.3s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      2.1s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.5s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      2.2s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.6s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      2.4s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.8s (1/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m => [project internal] load metadata for docker.io/library/python:3.8      2.5s
+[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.8s (2/2)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[?25h[1A[1A[1A[1A[0G[?25l[+] Building 2.9s (3/3)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.1s (3/9)                                          docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.2s (3/9)                                          docker:default
+[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.1s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.0s
+ => [project internal] load build context                                  0.1s
+[34m => => transferring context: 39.52kB                                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.3s (4/9)                                          docker:default
+[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.2s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.1s
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.4s (4/9)                                          docker:default
+[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+ => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.2s
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.5s (5/9)                                          docker:default
+[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.6s (8/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m => [project 5/5] COPY . .                                                 0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.8s (8/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m => [project 5/5] COPY . .                                                 0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 3.9s (8/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m => [project 5/5] COPY . .                                                 0.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.1s (8/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m => [project 5/5] COPY . .                                                 0.6s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.2s (8/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m => [project 5/5] COPY . .                                                 0.7s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.4s (9/9)                                          docker:default
+[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.6s (9/10)                                         docker:default
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.1s
+ => => exporting layers                                                    0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.7s (9/10)                                         docker:default
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.3s
+ => => exporting layers                                                    0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 4.9s (9/10)                                         docker:default
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.4s
+ => => exporting layers                                                    0.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.0s (9/10)                                         docker:default
+[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.6s
+ => => exporting layers                                                    0.6s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.1s (9/10)                                         docker:default
+[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.7s
+[34m => => exporting layers                                                    0.7s
+[0m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.3s (9/10)                                         docker:default
+[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           0.9s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.4s (9/10)                                         docker:default
+[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           1.0s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.6s (9/10)                                         docker:default
+[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           1.1s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.7s (9/10)                                         docker:default
+[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           1.2s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 5.8s (9/10)                                         docker:default
+[34m => [project 5/5] COPY . .                                                 0.9s
+[0m => [project] exporting to image                                           1.4s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.0s (9/10)                                         docker:default
+ => [project] exporting to image                                           1.5s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m => => unpacking to docker.io/microservice/demo/project:latest             0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.0s (9/10)                                         docker:default
+ => [project] exporting to image                                           1.6s
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.3s (10/10)                                        docker:default
+[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.4s (10/10)                                        docker:default
+[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.6s (10/10)                                        docker:default
+[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.7s (10/10)                                        docker:default
+[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 6.9s (10/10)                                        docker:default
+[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.0s (10/11)                                        docker:default
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m => [project] resolving provenance for metadata file                       0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.2s (11/11)                                        docker:default
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.3s (11/11)                                        docker:default
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.4s (11/12)                                        docker:default
+[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.5s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.7s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 7.8s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.0s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.1s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.6s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.3s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.7s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.4s (12/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m => [task internal] load metadata for docker.io/library/ruby:2.7           0.9s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.6s (13/13)                                        docker:default
+[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m[34m => [task internal] load metadata for docker.io/library/ruby:2.7           1.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.7s (14/21)                                        docker:default
+[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m[34m => [task internal] load metadata for docker.io/library/ruby:2.7           1.0s
+[0m[34m => [task internal] load .dockerignore                                     0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 8.9s (15/21)                                        docker:default
+[34m => => transferring dockerfile: 239B                                       0.0s
+[0m[34m => [task internal] load metadata for docker.io/library/ruby:2.7           1.0s
+[0m[34m => [task internal] load .dockerignore                                     0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m => [task 1/6] FROM docker.io/library/ruby:2.7@sha256:2347de892e419c7160f  0.1s
+ => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.0s
+[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.0s (16/21)                                        docker:default
+[34m => => transferring dockerfile: 239B                                       0.0s
+[0m[34m => [task internal] load metadata for docker.io/library/ruby:2.7           1.0s
+[0m[34m => [task internal] load .dockerignore                                     0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[34m => [task 1/6] FROM docker.io/library/ruby:2.7@sha256:2347de892e419c7160f  0.3s
+[0m[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.2s (20/21)                                        docker:default
+[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m => [task 6/6] COPY . .                                                    0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.4s (20/21)                                        docker:default
+[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m => [task 6/6] COPY . .                                                    0.3s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.5s (20/21)                                        docker:default
+[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m => [task 6/6] COPY . .                                                    0.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.6s (21/21)                                        docker:default
+[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 9.9s (21/22)                                        docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.1s
+ => => exporting layers                                                    0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.0s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.2s
+ => => exporting layers                                                    0.2s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.2s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.4s
+ => => exporting layers                                                    0.4s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.3s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.5s
+ => => exporting layers                                                    0.5s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.5s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.7s
+ => => exporting layers                                                    0.7s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.6s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              0.9s
+ => => exporting layers                                                    0.9s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.7s (21/22)                                       docker:default
+[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.0s
+ => => exporting layers                                                    1.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 10.8s (21/22)                                       docker:default
+[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.1s
+[34m => => exporting layers                                                    1.1s
+[0m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.0s (21/22)                                       docker:default
+[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.2s
+[34m => => exporting layers                                                    1.1s
+[0m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.0s (21/22)                                       docker:default
+[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.2s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.1s (21/22)                                       docker:default
+[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.4s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.2s (21/22)                                       docker:default
+[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.5s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.4s (21/22)                                       docker:default
+[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.6s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.5s (21/22)                                       docker:default
+[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.7s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.6s (21/22)                                       docker:default
+[34m => [task 6/6] COPY . .                                                    0.6s
+[0m => [task] exporting to image                                              1.8s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.8s (21/22)                                       docker:default
+ => [task] exporting to image                                              2.0s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m => => unpacking to docker.io/microservice/demo/task:latest                0.1s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 11.8s (21/22)                                       docker:default
+ => [task] exporting to image                                              2.1s
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.1s (22/22)                                       docker:default
+[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.2s (22/22)                                       docker:default
+[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.4s (22/22)                                       docker:default
+[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.5s (22/22)                                       docker:default
+[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.7s (22/22)                                       docker:default
+[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.8s (22/23)                                       docker:default
+[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m => [task] resolving provenance for metadata file                          0.0s
+[?25h[1A[1A[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Building 12.8s (23/23) FINISHED                              docker:default
+[34m => [project internal] load build definition from Dockerfile               0.1s
+[0m[34m => => transferring dockerfile: 441B                                       0.0s
+[0m[34m => [project internal] load metadata for docker.io/library/python:3.8      2.6s
+[0m[34m => [project internal] load .dockerignore                                  0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[34m => [project 1/5] FROM docker.io/library/python:3.8@sha256:d411270700143f  0.4s
+[0m[34m => => resolve docker.io/library/python:3.8@sha256:d411270700143fa2683cc8  0.3s
+[0m[34m => [project internal] load build context                                  0.2s
+[0m[34m => => transferring context: 39.52kB                                       0.1s
+[0m[34m => CACHED [project 2/5] WORKDIR /app                                      0.0s
+[0m[34m => CACHED [project 3/5] COPY requirements.txt .                           0.0s
+[0m[34m => CACHED [project 4/5] RUN pip install -r requirements.txt               0.0s
+[0m[34m => [project 5/5] COPY . .                                                 0.9s
+[0m[34m => [project] exporting to image                                           1.7s
+[0m[34m => => exporting layers                                                    0.7s
+[0m[34m => => exporting manifest sha256:ae3823991a1e6f9a87a9ff240a1b63ba18b87060  0.1s
+[0m[34m => => exporting config sha256:472548ef0ac96355d395a296832f23864d51e5b79d  0.1s
+[0m[34m => => exporting attestation manifest sha256:c8e2b710404a1f408d8211410933  0.2s
+[0m[34m => => exporting manifest list sha256:b4c7e871d685eb24e60f18019314f1a1a26  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/project:latest                0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/project:latest             0.2s
+[0m[34m => [project] resolving provenance for metadata file                       0.1s
+[0m[34m => [task internal] load build definition from Dockerfile                  0.1s
+[0m[34m => => transferring dockerfile: 239B                                       0.0s
+[0m[34m => [task internal] load metadata for docker.io/library/ruby:2.7           1.0s
+[0m[34m => [task internal] load .dockerignore                                     0.1s
+[0m[34m => => transferring context: 2B                                            0.0s
+[0m[34m => [task 1/6] FROM docker.io/library/ruby:2.7@sha256:2347de892e419c7160f  0.3s
+[0m[34m => => resolve docker.io/library/ruby:2.7@sha256:2347de892e419c7160fc21de  0.2s
+[0m[34m => [task internal] load build context                                     0.2s
+[0m[34m => => transferring context: 9.33kB                                        0.0s
+[0m[34m => CACHED [task 2/6] RUN bundle config --global frozen 1                  0.0s
+[0m[34m => CACHED [task 3/6] WORKDIR /app                                         0.0s
+[0m[34m => CACHED [task 4/6] COPY Gemfile Gemfile.lock ./                         0.0s
+[0m[34m => CACHED [task 5/6] RUN bundle install                                   0.0s
+[0m[34m => [task 6/6] COPY . .                                                    0.6s
+[0m[34m => [task] exporting to image                                              2.2s
+[0m[34m => => exporting layers                                                    1.1s
+[0m[34m => => exporting manifest sha256:e80da61d528366ae6558edd48829c7de2ed3c9b8  0.2s
+[0m[34m => => exporting config sha256:0d80db94527f9052ed34eb1a88fd18f639526eb18a  0.1s
+[0m[34m => => exporting attestation manifest sha256:7c6605f3749c52f30b4d0e5b9fd3  0.2s
+[0m[34m => => exporting manifest list sha256:4c4f00d3edf7d322b1b9f43c9fbd1becafd  0.1s
+[0m[34m => => naming to docker.io/microservice/demo/task:latest                   0.0s
+[0m[34m => => unpacking to docker.io/microservice/demo/task:latest                0.2s
+[0m[34m => [task] resolving provenance for metadata file                          0.0s
+[0m[?25h[1A[1B[0G[?25l[+] Building 2/2
+ [32m✔[0m project  [32mBuilt[0m[34m0.0s [0m
+ [32m✔[0m task     [32mBuilt[0m[34m0.0s [0m
+[?25h[33mWARN[0m[0000] /opt/mosaic/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion 
+[1A[1B[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m0.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m0.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m0.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m0.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m0.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m0.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m0.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m0.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m0.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m1.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m1.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m1.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m1.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m1.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m1.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m1.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m1.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m1.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m1.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m2.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m2.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m2.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m2.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m2.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m2.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m2.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m2.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m2.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m2.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m3.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m3.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m3.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m3.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m3.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m3.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m3.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m3.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m3.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m3.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m4.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m4.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m4.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m4.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m4.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m4.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m4.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m4.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m4.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m4.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m5.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m5.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m5.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m5.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m5.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m5.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m5.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m5.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m5.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m5.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m6.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m6.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m6.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m6.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m6.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m6.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m6.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m6.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m6.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m6.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m7.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m7.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m7.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m7.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m7.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m7.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m7.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m7.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m7.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m7.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m8.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m8.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m8.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m8.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m8.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m8.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m8.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m8.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m8.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m8.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m9.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m9.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m9.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m9.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m9.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m9.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m9.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m9.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m9.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m9.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m10.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m10.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m10.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m10.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m10.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m10.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m10.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m10.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m10.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m10.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m11.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m11.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m11.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m11.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m11.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m11.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m11.6s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠦[0m Container mosaic-project-1  Recreate[34m11.7s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠧[0m Container mosaic-project-1  Recreate[34m11.8s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠇[0m Container mosaic-project-1  Recreate[34m11.9s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠏[0m Container mosaic-project-1  Recreate[34m12.0s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container mosaic-project-1  Recreate[34m12.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container mosaic-project-1  Recreate[34m12.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container mosaic-project-1  Recreate[34m12.3s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠸[0m Container mosaic-project-1  Recreate[34m12.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠼[0m Container mosaic-project-1  Recreate[34m12.5s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠴[0m Container mosaic-project-1  Recreate[34m12.6s [0m
+[?25h[1A[1A[0G[?25l[34m[+] Running 1/2[0m
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m0.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m0.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m0.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m0.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m0.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m0.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m0.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m0.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m0.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m0.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m1.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m1.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m1.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m1.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m1.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m1.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m1.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m1.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m1.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m1.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m2.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m2.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m2.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m2.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m2.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m2.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m2.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m2.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m2.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m2.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m3.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m3.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m3.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m3.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m3.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m3.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m3.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m3.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m3.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m4.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m4.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m4.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m4.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m4.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m4.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m4.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m4.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m4.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m4.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m4.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m5.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m5.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m5.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m5.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m5.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m5.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m5.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m5.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m5.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m5.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m6.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m6.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m6.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m6.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m6.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m6.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m6.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m6.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m6.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m6.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m7.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m7.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m7.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m7.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m7.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m7.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m7.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m7.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m7.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m7.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m8.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m8.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m8.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m8.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m8.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m8.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m8.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m8.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m8.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m8.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m9.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m9.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m9.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m9.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m9.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m9.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m9.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m9.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m9.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m9.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m10.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m10.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m10.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m10.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m10.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m10.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m10.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m10.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m10.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m11.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m11.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m11.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m11.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m11.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠼[0m Container mosaic-task-1     Recreate[34m11.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠴[0m Container mosaic-task-1     Recreate[34m11.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠦[0m Container mosaic-task-1     Recreate[34m11.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠧[0m Container mosaic-task-1     Recreate[34m11.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠇[0m Container mosaic-task-1     Recreate[34m11.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠏[0m Container mosaic-task-1     Recreate[34m12.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠋[0m Container mosaic-task-1     Recreate[34m12.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠙[0m Container mosaic-task-1     Recreate[34m12.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠹[0m Container mosaic-task-1     Recreate[34m12.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [33m⠸[0m Container mosaic-task-1     Recreate[34m12.3s [0m
+[?25h[1A[1A[1A[0G[?25l[34m[+] Running 2/2[0m
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[34m[+] Running 2/2[0m
+ [32m✔[0m Container mosaic-project-1  [32mRecreated[0m[34m12.6s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠦[0m Container mosaic-project-1  Starting[34m25.3s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠧[0m Container mosaic-project-1  Starting[34m25.4s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠇[0m Container mosaic-project-1  Starting[34m25.5s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠏[0m Container mosaic-project-1  Starting[34m25.6s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠋[0m Container mosaic-project-1  Starting[34m25.7s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠙[0m Container mosaic-project-1  Starting[34m25.8s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠹[0m Container mosaic-project-1  Starting[34m25.9s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠸[0m Container mosaic-project-1  Starting[34m26.0s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠼[0m Container mosaic-project-1  Starting[34m26.1s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠴[0m Container mosaic-project-1  Starting[34m26.2s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠦[0m Container mosaic-project-1  Starting[34m26.3s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠧[0m Container mosaic-project-1  Starting[34m26.4s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠇[0m Container mosaic-project-1  Starting[34m26.5s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠏[0m Container mosaic-project-1  Starting[34m26.6s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠋[0m Container mosaic-project-1  Starting[34m26.7s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠙[0m Container mosaic-project-1  Starting[34m26.8s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠹[0m Container mosaic-project-1  Starting[34m26.9s [0m
+ [32m✔[0m Container mosaic-task-1     [32mRecreated[0m[34m12.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠼[0m Container mosaic-task-1     Starting[34m14.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠴[0m Container mosaic-task-1     Starting[34m14.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠦[0m Container mosaic-task-1     Starting[34m14.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠧[0m Container mosaic-task-1     Starting[34m14.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠇[0m Container mosaic-task-1     Starting[34m14.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠏[0m Container mosaic-task-1     Starting[34m14.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠋[0m Container mosaic-task-1     Starting[34m15.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠙[0m Container mosaic-task-1     Starting[34m15.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠹[0m Container mosaic-task-1     Starting[34m15.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠸[0m Container mosaic-task-1     Starting[34m15.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠼[0m Container mosaic-task-1     Starting[34m15.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠴[0m Container mosaic-task-1     Starting[34m15.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠦[0m Container mosaic-task-1     Starting[34m15.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠧[0m Container mosaic-task-1     Starting[34m15.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠇[0m Container mosaic-task-1     Starting[34m15.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠏[0m Container mosaic-task-1     Starting[34m15.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠋[0m Container mosaic-task-1     Starting[34m16.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠙[0m Container mosaic-task-1     Starting[34m16.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠹[0m Container mosaic-task-1     Starting[34m16.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠸[0m Container mosaic-task-1     Starting[34m16.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠼[0m Container mosaic-task-1     Starting[34m16.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠴[0m Container mosaic-task-1     Starting[34m16.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠦[0m Container mosaic-task-1     Starting[34m16.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠧[0m Container mosaic-task-1     Starting[34m16.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠇[0m Container mosaic-task-1     Starting[34m16.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠏[0m Container mosaic-task-1     Starting[34m16.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠋[0m Container mosaic-task-1     Starting[34m16.9s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠙[0m Container mosaic-task-1     Starting[34m17.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠹[0m Container mosaic-task-1     Starting[34m17.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠸[0m Container mosaic-task-1     Starting[34m17.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠼[0m Container mosaic-task-1     Starting[34m17.4s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠴[0m Container mosaic-task-1     Starting[34m17.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠦[0m Container mosaic-task-1     Starting[34m17.5s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠧[0m Container mosaic-task-1     Starting[34m17.6s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠇[0m Container mosaic-task-1     Starting[34m17.7s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠏[0m Container mosaic-task-1     Starting[34m17.8s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [33m⠋[0m Container mosaic-task-1     Starting[34m17.9s [0m
+[?25h[1A[1A[1A[0G[?25l[34m[+] Running 2/2[0m
+ [32m✔[0m Container mosaic-project-1  [32mStarted[0m[34m26.9s [0m
+ [32m✔[0m Container mosaic-task-1     [32mStarted[0m[34m18.0s [0m
+[?25h/tmp/mosaic-deploy-management.sh: line 20: /tmp/mosaic-deploy-tags.sh: Permission denied
