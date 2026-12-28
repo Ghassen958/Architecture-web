@@ -1,3 +1,7 @@
+@use './app/features/kanban/kanban';
+@use './app/features/tasks/tasks';
+@use './app/features/projects/projects';
+
 /* Visual system for the Mosaic workspace */
 :root {
   --navy: #122443;
@@ -345,3 +349,19 @@ form input:focus, form select:focus { border-color: #2563eb; }
   font-weight: 600;
   cursor: pointer;
 }
+.action-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dbe4f0;
+  border-radius: 10px;
+  background: white;
+  color: #2563eb;
+  cursor: pointer;
+}
+.action-icon app-icon { width: 19px; height: 19px; }
+.action-icon:hover { background: #eaf1ff; }
+.action-icon.danger { color: #b91c1c; }
+.action-icon.danger:hover { background: #fff1f2; }
+.action-icon:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
