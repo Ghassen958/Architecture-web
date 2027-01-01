@@ -1,0 +1,138 @@
+<div class="tasks-heading">
+  <div>
+    <div class="tasks-eyebrow"><app-icon name="task" /> ESPACE DE TRAVAIL</div>
+    <h1>Tâches</h1>
+    <p>Retrouvez, filtrez et mettez à jour les tâches de vos projets.</p>
+  </div>
+  <button class="primary" [disabled]="!ws.projects().length" (click)="show('createTask')">
+    <app-icon name="plus" /> Nouvelle tâche
+  </button>
+</div>
+
+<div class="task-summary" aria-label="Filtrer par statut">
+  <button class="summary-item" [class.active]="!statusFilter()" [attr.aria-pressed]="!statusFilter()"
+    (click)="statusFilter.set('')">
+    <span class="summary-icon all"><app-icon name="task" /></span>
+    <span><small>Toutes</small><strong>{{ ws.tasks().length }}</strong></span>
+  </button>
+  @for (status of counts(); track status.id) {
+    <button class="summary-item" [attr.data-status]="status.id" [class.active]="statusFilter() === status.id"
+      [attr.aria-pressed]="statusFilter() === status.id" (click)="statusFilter.set(status.id)">
+      <span class="summary-icon"><span class="summary-dot"></span></span>
+      <span><small>{{ status.label }}</small><strong>{{ status.count }}</strong></span>
+    </button>
+  }
+</div>
+
+<div class="tasks-toolbar">
+  <label class="task-search">
+    <app-icon name="search" />
+    <input placeholder="Rechercher une tâche…" aria-label="Rechercher une tâche"
+      [value]="searchText()" (input)="inputSearch($event)" />
+  </label>
+  <label class="task-filter">
+    <app-icon name="filter" />
+    <select aria-label="Filtrer par projet" (change)="chooseFilter($event)">
+      <option value="" [selected]="!filter()">Tous les projets</option>
+      @for (p of ws.projects(); track p.id) {
+        <option [value]="p.id" [selected]="filter() === p.id">{{ p.name }}</option>
+      }
+    </select>
+  </label>
+  <label class="task-filter">
+    <select aria-label="Trier les tâches" (change)="chooseSort($event)">
+      <option value="recent">Ordre initial</option>
+      <option value="name">Nom A–Z</option>
+      <option value="status">Statut</option>
+    </select>
+  </label>
+  <div class="view-switch" aria-label="Mode d’affichage">
+    <button [class.active]="view() === 'cards'" [attr.aria-pressed]="view() === 'cards'"
+      aria-label="Afficher les cartes" title="Cartes" (click)="view.set('cards')"><app-icon name="cards" /></button>
+    <button [class.active]="view() === 'table'" [attr.aria-pressed]="view() === 'table'"
+      aria-label="Afficher la liste" title="Liste" (click)="view.set('table')"><app-icon name="table" /></button>
+  </div>
+</div>
+<div class="results-heading">
+  <span>{{ visibleTasks().length }} tâche(s) affichée(s)</span>
+  @if (searchText() || filter() || statusFilter()) {
+    <button class="clear-task-filters" (click)="clearTaskFilters()">Effacer les filtres</button>
+  }
+</div>
+
+@if (notice()) {
+  <div class="notice" role="status">{{ notice() }}
+    <button class="icon-btn" aria-label="Fermer le message" (click)="notice.set('')"><app-icon name="close" /></button>
+  </div>
+}
+@if (ws.error() || error() && !modal()) {
+  <div class="alert" role="alert">{{ error() || ws.error() }}
+    @if (ws.error()) { <button class="text-btn" (click)="ws.refresh()">Réessayer</button> }
+  </div>
+}
+@if (ws.loading()) { <div class="loading" role="status">Chargement des tâches…</div> }
+
+@if (visibleTasks().length) {
+  <div class="task-results" [class.list-view]="view() === 'table'">
+    @for (t of visibleTasks(); track t.id) {
+      <article class="task-result card" [attr.data-status]="t.status || 'todo'">
+        <div class="result-main">
+          <div class="task-project"><app-icon name="folder" /> {{ projectName(t.projectId) }}</div>
+          <button class="task-title" [attr.aria-expanded]="selectedTask()?.id === t.id" (click)="selectTask(t)">{{ t.name }}</button>
+          @if (t.tagId) { <span class="result-tag"><app-icon name="tag" /> {{ tagName(t.tagId) }}</span> }
+        </div>
+        <div class="result-meta">
+          <label class="result-status">
+            <span class="result-dot"></span>
+            <select [attr.aria-label]="'Statut de ' + t.name" [disabled]="!!updating()"
+              (change)="changeStatus($event, t)">
+              @for (s of statusOptions; track s.id) {
+                <option [value]="s.id" [selected]="s.id === (t.status || 'todo')">{{ s.label }}</option>
+              }
+            </select>
+          </label>
+          <span class="result-assignee" [title]="userName(t.assignedUserId)">
+            <span class="result-avatar">{{ initials(userName(t.assignedUserId)) }}</span>
+            <span>{{ userName(t.assignedUserId) }}</span>
+          </span>
+          <div class="result-actions">
+            <button class="action-icon" [attr.aria-label]="'Modifier ' + t.name" title="Modifier"
+              (click)="manage('editTask', t)"><app-icon name="edit" /></button>
+            <button class="action-icon danger" [attr.aria-label]="'Supprimer ' + t.name" title="Supprimer"
+              (click)="manage('deleteTask', t)"><app-icon name="trash" /></button>
+          </div>
+        </div>
+        @if (selectedTask()?.id === t.id) {
+          <section class="inline-detail" aria-label="Détails de la tâche">
+            <strong>Détails</strong>
+            <span>Identifiant · {{ t.id }}</span>
+            <span>Statut · {{ statusLabel(t) }}</span>
+            <span>Tag · {{ tagName(t.tagId) }}</span>
+            <button class="clear-task-filters" (click)="selectedTask.set(null)">Fermer les détails</button>
+          </section>
+        }
+      </article>
+    }
+  </div>
+} @else if (!ws.loading()) {
+  <section class="task-empty card">
+    <span><app-icon name="task" /></span>
+    <h2>{{ searchText() || filter() || statusFilter() ? 'Aucun résultat' : 'Aucune tâche pour le moment' }}</h2>
+    @if (searchText() || filter() || statusFilter()) {
+      <p>Essayez un autre terme ou modifiez les filtres.</p>
+      <button class="secondary" (click)="clearTaskFilters()">Effacer les filtres</button>
+    } @else if (!ws.projects().length) {
+      <p>Ouvrez ou créez un projet pour commencer.</p>
+      <a class="secondary" routerLink="/projects">Voir les projets</a>
+    } @else {
+      <p>Ajoutez une tâche à l’un de vos projets.</p>
+      <button class="primary" (click)="show('createTask')"><app-icon name="plus" /> Nouvelle tâche</button>
+    }
+  </section>
+}
+
+@if (modal()) {
+  <app-dialog [title]="modalTitle()" [fields]="fields()" [busy]="busy()" [error]="error()"
+    [description]="deleteDescription()" [confirmLabel]="modal().startsWith('delete') ? 'Supprimer' : 'Valider'"
+    (closed)="modal.set('')" (saved)="save($event)" />
+}

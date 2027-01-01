@@ -20,12 +20,19 @@ const _ = grpc.SupportPackageIsVersion7
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type APIClient interface {
+	UpdateProject(ctx context.Context, in *project.UpdateProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error)
+	DeleteProject(ctx context.Context, in *project.DeleteProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error)
+	UpdateTag(ctx context.Context, in *project.UpdateTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error)
+	DeleteTag(ctx context.Context, in *project.DeleteTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error)
+	DeleteTask(ctx context.Context, in *task.DeleteTaskRequest, opts ...grpc.CallOption) (*task.TaskResponse, error)
 	// RegisterUser creates user
 	RegisterUser(ctx context.Context, in *user.RegisterRequest, opts ...grpc.CallOption) (*user.UserResponse, error)
 	// LoginUser logs in user
 	LoginUser(ctx context.Context, in *user.LoginRequest, opts ...grpc.CallOption) (*user.UserResponse, error)
 	// CreateProject creates project
 	CreateProject(ctx context.Context, in *project.CreateProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error)
+	// CreateTag creates a tag for a project
+	CreateTag(ctx context.Context, in *project.CreateTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error)
 	// GetProject retrives a project
 	GetProject(ctx context.Context, in *project.GetProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error)
 	// CreateTask creates task
@@ -42,6 +49,51 @@ type aPIClient struct {
 
 func NewAPIClient(cc grpc.ClientConnInterface) APIClient {
 	return &aPIClient{cc}
+}
+
+func (c *aPIClient) UpdateProject(ctx context.Context, in *project.UpdateProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error) {
+	out := new(project.ProjectResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/UpdateProject", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIClient) DeleteProject(ctx context.Context, in *project.DeleteProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error) {
+	out := new(project.ProjectResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/DeleteProject", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIClient) UpdateTag(ctx context.Context, in *project.UpdateTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error) {
+	out := new(project.TagResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/UpdateTag", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIClient) DeleteTag(ctx context.Context, in *project.DeleteTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error) {
+	out := new(project.TagResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/DeleteTag", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIClient) DeleteTask(ctx context.Context, in *task.DeleteTaskRequest, opts ...grpc.CallOption) (*task.TaskResponse, error) {
+	out := new(task.TaskResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/DeleteTask", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *aPIClient) RegisterUser(ctx context.Context, in *user.RegisterRequest, opts ...grpc.CallOption) (*user.UserResponse, error) {
@@ -65,6 +117,15 @@ func (c *aPIClient) LoginUser(ctx context.Context, in *user.LoginRequest, opts .
 func (c *aPIClient) CreateProject(ctx context.Context, in *project.CreateProjectRequest, opts ...grpc.CallOption) (*project.ProjectResponse, error) {
 	out := new(project.ProjectResponse)
 	err := c.cc.Invoke(ctx, "/demo_api.API/CreateProject", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *aPIClient) CreateTag(ctx context.Context, in *project.CreateTagRequest, opts ...grpc.CallOption) (*project.TagResponse, error) {
+	out := new(project.TagResponse)
+	err := c.cc.Invoke(ctx, "/demo_api.API/CreateTag", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,12 +172,19 @@ func (c *aPIClient) ListTasks(ctx context.Context, in *task.ListTasksRequest, op
 // All implementations must embed UnimplementedAPIServer
 // for forward compatibility
 type APIServer interface {
+	UpdateProject(context.Context, *project.UpdateProjectRequest) (*project.ProjectResponse, error)
+	DeleteProject(context.Context, *project.DeleteProjectRequest) (*project.ProjectResponse, error)
+	UpdateTag(context.Context, *project.UpdateTagRequest) (*project.TagResponse, error)
+	DeleteTag(context.Context, *project.DeleteTagRequest) (*project.TagResponse, error)
+	DeleteTask(context.Context, *task.DeleteTaskRequest) (*task.TaskResponse, error)
 	// RegisterUser creates user
 	RegisterUser(context.Context, *user.RegisterRequest) (*user.UserResponse, error)
 	// LoginUser logs in user
 	LoginUser(context.Context, *user.LoginRequest) (*user.UserResponse, error)
 	// CreateProject creates project
 	CreateProject(context.Context, *project.CreateProjectRequest) (*project.ProjectResponse, error)
+	// CreateTag creates a tag for a project
+	CreateTag(context.Context, *project.CreateTagRequest) (*project.TagResponse, error)
 	// GetProject retrives a project
 	GetProject(context.Context, *project.GetProjectRequest) (*project.ProjectResponse, error)
 	// CreateTask creates task
@@ -132,6 +200,21 @@ type APIServer interface {
 type UnimplementedAPIServer struct {
 }
 
+func (UnimplementedAPIServer) UpdateProject(context.Context, *project.UpdateProjectRequest) (*project.ProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateProject not implemented")
+}
+func (UnimplementedAPIServer) DeleteProject(context.Context, *project.DeleteProjectRequest) (*project.ProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteProject not implemented")
+}
+func (UnimplementedAPIServer) UpdateTag(context.Context, *project.UpdateTagRequest) (*project.TagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateTag not implemented")
+}
+func (UnimplementedAPIServer) DeleteTag(context.Context, *project.DeleteTagRequest) (*project.TagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteTag not implemented")
+}
+func (UnimplementedAPIServer) DeleteTask(context.Context, *task.DeleteTaskRequest) (*task.TaskResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteTask not implemented")
+}
 func (UnimplementedAPIServer) RegisterUser(context.Context, *user.RegisterRequest) (*user.UserResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RegisterUser not implemented")
 }
@@ -140,6 +223,9 @@ func (UnimplementedAPIServer) LoginUser(context.Context, *user.LoginRequest) (*u
 }
 func (UnimplementedAPIServer) CreateProject(context.Context, *project.CreateProjectRequest) (*project.ProjectResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateProject not implemented")
+}
+func (UnimplementedAPIServer) CreateTag(context.Context, *project.CreateTagRequest) (*project.TagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateTag not implemented")
 }
 func (UnimplementedAPIServer) GetProject(context.Context, *project.GetProjectRequest) (*project.ProjectResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProject not implemented")
@@ -164,6 +250,96 @@ type UnsafeAPIServer interface {
 
 func RegisterAPIServer(s grpc.ServiceRegistrar, srv APIServer) {
 	s.RegisterService(&_API_serviceDesc, srv)
+}
+
+func _API_UpdateProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(project.UpdateProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).UpdateProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/UpdateProject",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).UpdateProject(ctx, req.(*project.UpdateProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _API_DeleteProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(project.DeleteProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).DeleteProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/DeleteProject",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).DeleteProject(ctx, req.(*project.DeleteProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _API_UpdateTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(project.UpdateTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).UpdateTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/UpdateTag",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).UpdateTag(ctx, req.(*project.UpdateTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _API_DeleteTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(project.DeleteTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).DeleteTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/DeleteTag",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).DeleteTag(ctx, req.(*project.DeleteTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _API_DeleteTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(task.DeleteTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).DeleteTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/DeleteTask",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).DeleteTask(ctx, req.(*task.DeleteTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _API_RegisterUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -216,6 +392,24 @@ func _API_CreateProject_Handler(srv interface{}, ctx context.Context, dec func(i
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(APIServer).CreateProject(ctx, req.(*project.CreateProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _API_CreateTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(project.CreateTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(APIServer).CreateTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_api.API/CreateTag",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(APIServer).CreateTag(ctx, req.(*project.CreateTagRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -297,6 +491,26 @@ var _API_serviceDesc = grpc.ServiceDesc{
 	HandlerType: (*APIServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "UpdateProject",
+			Handler:    _API_UpdateProject_Handler,
+		},
+		{
+			MethodName: "DeleteProject",
+			Handler:    _API_DeleteProject_Handler,
+		},
+		{
+			MethodName: "UpdateTag",
+			Handler:    _API_UpdateTag_Handler,
+		},
+		{
+			MethodName: "DeleteTag",
+			Handler:    _API_DeleteTag_Handler,
+		},
+		{
+			MethodName: "DeleteTask",
+			Handler:    _API_DeleteTask_Handler,
+		},
+		{
 			MethodName: "RegisterUser",
 			Handler:    _API_RegisterUser_Handler,
 		},
@@ -307,6 +521,10 @@ var _API_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateProject",
 			Handler:    _API_CreateProject_Handler,
+		},
+		{
+			MethodName: "CreateTag",
+			Handler:    _API_CreateTag_Handler,
 		},
 		{
 			MethodName: "GetProject",

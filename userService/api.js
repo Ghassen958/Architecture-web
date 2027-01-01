@@ -39,6 +39,12 @@ module.exports = class API {
                         resp.setEmail(user.email);
                         resp.setToken(auth.generateToken(user));
                         callback(null, resp);
+                    } else {
+                        // Without an answer the client waits until its timeout
+                        callback({
+                            code: this.grpc.status.UNAUTHENTICATED,
+                            message: "Wrong password",
+                        });
                     }
                 });
             } else {

@@ -32,6 +32,8 @@ I have been writing microservices for a while. But I remember having little to n
 - **Docker**: Each service has it's own dockerfile on how to run the service as standalone and docker-compose to run all at once
 - **API Gateway**: This application has api gateway service which can route api calls to desired services
 - **Proxy Server**: It also comes with a proxy server built with GRPC Gateway to handle HTTP 1.0 requests so that the app can be tested with tools like Postman
+- **Service Discovery**: Every service registers with a Eureka server and finds the others there
+- **Spring Cloud Gateway**: The single entry point, with JWT checks, load balancing, rate limiting and circuit breakers. See [Service discovery and API gateway](docs/eureka-gateway.md)
 - **JWT Authentication**: This also showcases how you can secure a service with authentication middleware
 
 ### Architecture
@@ -43,6 +45,8 @@ The project is the world's simplest task management software. A user can registe
 | [Project Service](https://github.com/Joker666/microservice-demo/tree/main/projectService) | Python, MySQL   | It handles project and tags creation and update              |
 | [Task Service](https://github.com/Joker666/microservice-demo/tree/main/taskService) | Ruby, PostgreSQL  | It handles task creation, add tags to task and assign task to a user |
 | [API Service](https://github.com/Joker666/microservice-demo/tree/main/apiService) | Go              | It handles routing api calls to all the services and a proxy server to handle HTTP 1.0 requests |
+| [Eureka Server](eurekaServer) | Java, Spring Boot | Service registry |
+| [Gateway](gatewayService) | Java, Spring Cloud Gateway, Redis | Single entry point in front of the API service |
 
 We have chosen to use monorepo for all the services since it will ease the process for us.
 
@@ -107,12 +111,12 @@ After running `build.sh`, run `$GOPATH/bin/apiService proxy` to start the proxy 
 
 ### Running everything using Docker-Compose
 You can either run each service separately and then interact with the application or use docker-compose to run all of them at once and remove complexity. You do not need anything other than **Docker** installed in the system. Just run
-```docker-compose.yml up --build```
+```docker compose up --build```
 and it will spin up all the services. If it fails for some reason due to MySQL/MongoDB creating database for the first time, run again. After a few minutes if you `docker ps`, you should see
 
 ![List of services](https://i.imgur.com/WypWbA9.png)
 
-And now you have a set of microservices running that you can access with the proxy server's url `localhost:9090`
+And now you have a set of microservices running that you can access through the gateway at `localhost:8085`, with the web application at `localhost:4200` and the Eureka dashboard at `localhost:8761`
 
 ## Roadmap
 - Write development docs

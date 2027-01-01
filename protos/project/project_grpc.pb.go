@@ -20,6 +20,10 @@ type ProjectSvcClient interface {
 	CreateProject(ctx context.Context, in *CreateProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error)
 	CreateTag(ctx context.Context, in *CreateTagRequest, opts ...grpc.CallOption) (*TagResponse, error)
 	GetProject(ctx context.Context, in *GetProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error)
+	UpdateProject(ctx context.Context, in *UpdateProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error)
+	DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error)
+	UpdateTag(ctx context.Context, in *UpdateTagRequest, opts ...grpc.CallOption) (*TagResponse, error)
+	DeleteTag(ctx context.Context, in *DeleteTagRequest, opts ...grpc.CallOption) (*TagResponse, error)
 }
 
 type projectSvcClient struct {
@@ -57,6 +61,42 @@ func (c *projectSvcClient) GetProject(ctx context.Context, in *GetProjectRequest
 	return out, nil
 }
 
+func (c *projectSvcClient) UpdateProject(ctx context.Context, in *UpdateProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error) {
+	out := new(ProjectResponse)
+	err := c.cc.Invoke(ctx, "/demo_project.ProjectSvc/updateProject", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *projectSvcClient) DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*ProjectResponse, error) {
+	out := new(ProjectResponse)
+	err := c.cc.Invoke(ctx, "/demo_project.ProjectSvc/deleteProject", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *projectSvcClient) UpdateTag(ctx context.Context, in *UpdateTagRequest, opts ...grpc.CallOption) (*TagResponse, error) {
+	out := new(TagResponse)
+	err := c.cc.Invoke(ctx, "/demo_project.ProjectSvc/updateTag", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *projectSvcClient) DeleteTag(ctx context.Context, in *DeleteTagRequest, opts ...grpc.CallOption) (*TagResponse, error) {
+	out := new(TagResponse)
+	err := c.cc.Invoke(ctx, "/demo_project.ProjectSvc/deleteTag", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProjectSvcServer is the server API for ProjectSvc service.
 // All implementations must embed UnimplementedProjectSvcServer
 // for forward compatibility
@@ -64,6 +104,10 @@ type ProjectSvcServer interface {
 	CreateProject(context.Context, *CreateProjectRequest) (*ProjectResponse, error)
 	CreateTag(context.Context, *CreateTagRequest) (*TagResponse, error)
 	GetProject(context.Context, *GetProjectRequest) (*ProjectResponse, error)
+	UpdateProject(context.Context, *UpdateProjectRequest) (*ProjectResponse, error)
+	DeleteProject(context.Context, *DeleteProjectRequest) (*ProjectResponse, error)
+	UpdateTag(context.Context, *UpdateTagRequest) (*TagResponse, error)
+	DeleteTag(context.Context, *DeleteTagRequest) (*TagResponse, error)
 	mustEmbedUnimplementedProjectSvcServer()
 }
 
@@ -79,6 +123,18 @@ func (UnimplementedProjectSvcServer) CreateTag(context.Context, *CreateTagReques
 }
 func (UnimplementedProjectSvcServer) GetProject(context.Context, *GetProjectRequest) (*ProjectResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProject not implemented")
+}
+func (UnimplementedProjectSvcServer) UpdateProject(context.Context, *UpdateProjectRequest) (*ProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateProject not implemented")
+}
+func (UnimplementedProjectSvcServer) DeleteProject(context.Context, *DeleteProjectRequest) (*ProjectResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteProject not implemented")
+}
+func (UnimplementedProjectSvcServer) UpdateTag(context.Context, *UpdateTagRequest) (*TagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateTag not implemented")
+}
+func (UnimplementedProjectSvcServer) DeleteTag(context.Context, *DeleteTagRequest) (*TagResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteTag not implemented")
 }
 func (UnimplementedProjectSvcServer) mustEmbedUnimplementedProjectSvcServer() {}
 
@@ -147,6 +203,78 @@ func _ProjectSvc_GetProject_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProjectSvc_UpdateProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProjectSvcServer).UpdateProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_project.ProjectSvc/updateProject",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProjectSvcServer).UpdateProject(ctx, req.(*UpdateProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProjectSvc_DeleteProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProjectSvcServer).DeleteProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_project.ProjectSvc/deleteProject",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProjectSvcServer).DeleteProject(ctx, req.(*DeleteProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProjectSvc_UpdateTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProjectSvcServer).UpdateTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_project.ProjectSvc/updateTag",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProjectSvcServer).UpdateTag(ctx, req.(*UpdateTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ProjectSvc_DeleteTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteTagRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProjectSvcServer).DeleteTag(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_project.ProjectSvc/deleteTag",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProjectSvcServer).DeleteTag(ctx, req.(*DeleteTagRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _ProjectSvc_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "demo_project.ProjectSvc",
 	HandlerType: (*ProjectSvcServer)(nil),
@@ -162,6 +290,22 @@ var _ProjectSvc_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "getProject",
 			Handler:    _ProjectSvc_GetProject_Handler,
+		},
+		{
+			MethodName: "updateProject",
+			Handler:    _ProjectSvc_UpdateProject_Handler,
+		},
+		{
+			MethodName: "deleteProject",
+			Handler:    _ProjectSvc_DeleteProject_Handler,
+		},
+		{
+			MethodName: "updateTag",
+			Handler:    _ProjectSvc_UpdateTag_Handler,
+		},
+		{
+			MethodName: "deleteTag",
+			Handler:    _ProjectSvc_DeleteTag_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

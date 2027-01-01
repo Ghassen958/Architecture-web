@@ -1,0 +1,62 @@
+<div class="users-heading">
+  <div>
+    <div class="users-eyebrow"><app-icon name="users" /> ESPACE DE TRAVAIL</div>
+    <h1>Utilisateurs</h1>
+    <p>Retrouvez les membres et leurs tâches affectées.</p>
+  </div>
+  <button class="primary" (click)="openDirectory()"><app-icon name="plus" /> Ajouter un contact local</button>
+</div>
+<section class="users-summary" aria-label="Résumé des membres connus">
+  <div><span><app-icon name="users" /></span><section><small>Membres affichés</small><strong>{{ directory().length }}</strong></section></div>
+  <div><span><app-icon name="task" /></span><section><small>Tâches chargées</small><strong>{{ ws.tasks().length }}</strong></section></div>
+  <div><span><app-icon name="folder" /></span><section><small>Projets chargés</small><strong>{{ ws.projects().length }}</strong></section></div>
+</section>
+@if (notice()) {
+  <div class="notice" role="status">{{ notice() }} <button class="icon-btn" aria-label="Fermer" (click)="notice.set('')"><app-icon name="close" /></button></div>
+}
+@if (ws.error()) {
+  <div class="alert" role="alert">{{ ws.error() }} <button class="text-btn" (click)="ws.refresh()">Réessayer</button></div>
+}
+<label class="users-search"><app-icon name="search" />
+  <input placeholder="Rechercher un membre…" aria-label="Rechercher un membre" [value]="searchText()" (input)="inputSearch($event)" />
+</label>
+<p class="users-caption">{{ visiblePeople().length }} membre(s) affiché(s)</p>
+@if (ws.loading()) { <div class="loading" role="status">Chargement des membres…</div> }
+<div class="users-grid">
+  @for (person of visiblePeople(); track person.id) {
+    <article class="user-card">
+      <div class="user-top">
+        <span class="user-avatar">{{ initials(person.name) }}</span>
+        <button class="action-icon" [attr.aria-label]="'Modifier l’affichage local de ' + person.name"
+          title="Modifier l’affichage local" (click)="openDirectory(person)"><app-icon name="edit" /></button>
+      </div>
+      <h2>{{ person.name }}</h2>
+      <p>{{ person.email || 'E-mail indisponible' }}</p>
+      <div class="user-task-count"><app-icon name="task" /> {{ assignedTasks(person.id).length }} tâche(s) affectée(s)</div>
+      <button class="user-details" [attr.aria-expanded]="expanded() === person.id" (click)="togglePerson(person.id)">
+        {{ expanded() === person.id ? 'Masquer les tâches' : 'Voir les tâches' }} <app-icon name="down" />
+      </button>
+      @if (expanded() === person.id) {
+        <div class="user-tasks">
+          @for (task of assignedTasks(person.id); track task.id) {
+            <a routerLink="/tasks" [queryParams]="{ q: task.name }"><app-icon name="task" /> {{ task.name }}</a>
+          } @empty { <small>Aucune tâche chargée pour ce membre.</small> }
+          <small>Identifiant · {{ person.id }}</small>
+        </div>
+      }
+    </article>
+  }
+</div>
+@if (!visiblePeople().length && !ws.loading()) {
+  <section class="users-empty"><app-icon name="users" />
+    <h2>{{ searchText() ? 'Aucun résultat' : 'Aucun membre connu' }}</h2>
+    @if (searchText()) { <button class="secondary" (click)="searchText.set('')">Effacer la recherche</button> }
+    @else { <button class="primary" (click)="openDirectory()">Ajouter un contact local</button> }
+  </section>
+}
+<p class="footnote">Les ajouts et modifications du répertoire sont enregistrés uniquement dans ce navigateur. Ils ne créent ni ne modifient les comptes sur le serveur.</p>
+@if (directoryModal()) {
+  <app-dialog [title]="editing() ? 'Modifier l’affichage local' : 'Ajouter un contact local'"
+    [fields]="directoryFields()" [error]="directoryError()" confirmLabel="Enregistrer localement"
+    (closed)="directoryModal.set(false)" (saved)="saveDirectory($event)" />
+}

@@ -1,6 +1,50 @@
 version: '3.8'
 
 services:
+    # Service registry. Dashboard: http://localhost:8761
+    eureka-server:
+        build:
+            context: ./eurekaServer
+        image: microservice/demo/eureka-server
+        restart: "no"
+        ports:
+            - 8761:8761
+        healthcheck:
+            test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8761/actuator/health"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+
+    # Single entry point for clients: http://localhost:8085
+    gateway:
+        build:
+            context: ./gatewayService
+        image: microservice/demo/gateway
+        restart: "no"
+        environment:
+            # "static" switches to fixed addresses, without Eureka
+            - SPRING_PROFILES_ACTIVE=${GATEWAY_PROFILE:-dynamic}
+            - GATEWAY_LOG_LEVEL=${GATEWAY_LOG_LEVEL:-INFO}
+            - API_PROXY_URL=http://api-gateway:9090
+            - REDIS_HOST=redis
+            # Must be the same as in the user service
+            - TOKEN_SECRET=${TOKEN_SECRET:-local-development-secret-change-me-1234}
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
+        ports:
+            - 8085:8085
+        depends_on:
+            eureka-server:
+                condition: service_healthy
+            redis:
+                condition: service_started
+
+    # Counters of the gateway's rate limiter
+    redis:
+        image: redis:7-alpine
+        restart: "no"
+
     user:
         build:
             context: ./userService
@@ -9,10 +53,15 @@ services:
         environment:
             - DB_URI=mongodb://mongo:27017/
             - DB_NAME=Microservice-demo-user
+            - TOKEN_SECRET=${TOKEN_SECRET:-local-development-secret-change-me-1234}
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
         ports:
             - 8080:50051
         depends_on:
             - mongo
+            - eureka-server
 
     project:
         build:
@@ -21,11 +70,15 @@ services:
         restart: "no"
         environment:
             - DB_URI=mysql+mysqldb://root:password@mysql:3306/microservice-project
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
         ports:
             - 8081:50052
         depends_on:
             - mysql
             - user
+            - eureka-server
 
     task:
         build:
@@ -34,15 +87,17 @@ services:
         restart: "no"
         entrypoint: [./init]
         environment:
-            - USER_ADDRESS=user:50051
-            - PROJECT_ADDRESS=project:50052
             - DB_URI=postgres://postgres:password@postgresql:5432/microservice-task
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
         ports:
             - 8082:50053
         depends_on:
             - postgresql
             - user
             - project
+            - eureka-server
 
     api:
         build:
@@ -50,9 +105,9 @@ services:
         image: microservice/demo/api
         restart: "no"
         environment:
-            - USER_ADDRESS=user:50051
-            - PROJECT_ADDRESS=project:50052
-            - TASK_ADDRESS=task:50053
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
         ports:
             - 8083:50059
         command: serve
@@ -60,20 +115,24 @@ services:
             - user
             - project
             - task
+            - eureka-server
 
 
+    # Go proxy: translates HTTP to gRPC for the gateway (api-proxy in Eureka)
     api-gateway:
         image: microservice/demo/api
         restart: "no"
         environment:
-            - HOST=api
-            - PORT=50059
             - PROXY_PORT=9090
+            - EUREKA_URL=http://eureka-server:8761/eureka
+            - EUREKA_HEARTBEAT_SECONDS=10
+            - EUREKA_LEASE_SECONDS=30
         ports:
             - 9090:9090
         command: proxy
         depends_on:
             - api
+            - eureka-server
     
     postgresql:
         image: postgres

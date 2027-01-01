@@ -1,0 +1,104 @@
+# Routes resolved through Eureka: lb://<name> picks a registered instance.
+# The business services speak gRPC, so their routes go through api-proxy, which
+# translates HTTP to gRPC. Each one still has its own circuit breaker.
+spring:
+  cloud:
+    gateway:
+      routes:
+        # Stricter limit: slows down password guessing
+        - id: users
+          uri: lb://api-proxy
+          predicates:
+            - Path=/v1/user/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                key-resolver: "#{@clientKeyResolver}"
+                redis-rate-limiter.replenishRate: 5
+                redis-rate-limiter.burstCapacity: 10
+            - name: CircuitBreaker
+              args:
+                name: user
+                fallbackUri: forward:/fallback/user
+                statusCodes:
+                  - 503
+            - name: Retry
+              args:
+                retries: 2
+                methods: GET
+        # Before "projects", whose path also matches these URLs
+        - id: tasks
+          uri: lb://api-proxy
+          predicates:
+            - Path=/v1/task/**,/v1/project/*/task/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                key-resolver: "#{@clientKeyResolver}"
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+            - name: CircuitBreaker
+              args:
+                name: task
+                fallbackUri: forward:/fallback/task
+                statusCodes:
+                  - 503
+            - name: Retry
+              args:
+                retries: 2
+                methods: GET
+        - id: projects
+          uri: lb://api-proxy
+          predicates:
+            - Path=/v1/project/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                key-resolver: "#{@clientKeyResolver}"
+                redis-rate-limiter.replenishRate: 20
+                redis-rate-limiter.burstCapacity: 40
+            - name: CircuitBreaker
+              args:
+                name: project
+                fallbackUri: forward:/fallback/project
+                statusCodes:
+                  - 503
+            - name: Retry
+              args:
+                retries: 2
+                methods: GET
+        - id: application-docs
+          uri: lb://api-proxy
+          predicates:
+            - Path=/docs/application
+          filters:
+            - SetPath=/swagger.json
+        # Health, info and metrics of each service, answered by one of its instances
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/services/user-service/**
+            - Method=GET
+          filters:
+            - StripPrefix=2
+        - id: project-service
+          uri: lb://project-service
+          predicates:
+            - Path=/services/project-service/**
+            - Method=GET
+          filters:
+            - StripPrefix=2
+        - id: task-service
+          uri: lb://task-service
+          predicates:
+            - Path=/services/task-service/**
+            - Method=GET
+          filters:
+            - StripPrefix=2
+        - id: api-service
+          uri: lb://api-service
+          predicates:
+            - Path=/services/api-service/**
+            - Method=GET
+          filters:
+            - StripPrefix=2

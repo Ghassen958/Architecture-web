@@ -2,6 +2,5 @@
 set -e
 
 rake db:migrate
-ruby server.rb
-
-exec "$@"
+# exec: Ruby replaces the shell, so it receives the stop signal and can leave Eureka
+exec ruby server.rb

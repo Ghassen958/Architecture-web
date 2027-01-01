@@ -18,12 +18,19 @@ Google::Protobuf::DescriptorPool.generated_pool.build do
       optional :project_id, :string, 3
       optional :tag_id, :string, 4
       optional :assigned_user_id, :string, 5
+      optional :status, :string, 6
     end
     add_message "demo_task.UpdateTaskRequest" do
       optional :user_id, :string, 1
       optional :task_id, :string, 2
       optional :tag_id, :string, 3
       optional :assigned_user_id, :string, 4
+      optional :status, :string, 5
+      optional :name, :string, 6
+    end
+    add_message "demo_task.DeleteTaskRequest" do
+      optional :user_id, :string, 1
+      optional :task_id, :string, 2
     end
     add_message "demo_task.ListTasksResponse" do
       repeated :tasks, :message, 1, "demo_task.TaskResponse"
@@ -38,6 +45,7 @@ Google::Protobuf::DescriptorPool.generated_pool.build do
       optional :project, :message, 7, "demo_project.ProjectResponse"
       optional :tag, :message, 8, "demo_project.TagResponse"
       optional :assigned_user, :message, 9, "demo_user.VerifyResponse"
+      optional :status, :string, 10
     end
   end
 end
@@ -46,6 +54,7 @@ module DemoTask
   ListTasksRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.ListTasksRequest").msgclass
   CreateTaskRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.CreateTaskRequest").msgclass
   UpdateTaskRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.UpdateTaskRequest").msgclass
+  DeleteTaskRequest = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.DeleteTaskRequest").msgclass
   ListTasksResponse = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.ListTasksResponse").msgclass
   TaskResponse = ::Google::Protobuf::DescriptorPool.generated_pool.lookup("demo_task.TaskResponse").msgclass
 end

@@ -1,5 +1,6 @@
 import logging
 import os
+import signal
 import time
 from concurrent import futures
 
@@ -8,15 +9,16 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import scoped_session, sessionmaker
 
 import api
+import eureka
 import model
 import proto.project_pb2_grpc as service
 
 load_dotenv(verbose=True)
 
-engine = create_engine(os.getenv("DB_URI"), echo=False)
+engine = create_engine(os.getenv("DB_URI"), echo=False, pool_pre_ping=True)
 i = 0
 
 
@@ -25,7 +27,8 @@ def connect_db():
     if i > 10:
         quit()
     try:
-        conn = engine.connect()
+        with engine.connect():
+            pass
     except OperationalError:
         time.sleep(1)
         i = i + 1
@@ -34,12 +37,22 @@ def connect_db():
 
 connect_db()
 Session = sessionmaker(bind=engine)
-session = Session()
+session = scoped_session(Session)
 Base = declarative_base()
 
 
+def database_is_up():
+    try:
+        with engine.connect() as connection:
+            connection.execute("SELECT 1")
+        return True
+    except Exception:
+        return False
+
+
 def serve():
-    server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
+    metrics = eureka.Metrics()
+    server = grpc.server(futures.ThreadPoolExecutor(max_workers=10), interceptors=[metrics])
     address = os.getenv("HOST") + ":" + os.getenv("PORT")
     server.add_insecure_port(address)
 
@@ -49,6 +62,18 @@ def serve():
 
     server.start()
     logging.info("Server started at: http://" + address)
+
+    http_port = int(os.getenv("MANAGEMENT_PORT", "8052"))
+    registration = eureka.Registration("project-service", int(os.getenv("PORT")), http_port, database_is_up)
+    eureka.serve_management(http_port, registration, metrics)
+    registration.start()
+
+    # Leave Eureka first so that no new call is sent here, then finish the current ones
+    def shutdown(*_):
+        registration.stop()
+        server.stop(5)
+
+    signal.signal(signal.SIGTERM, shutdown)
     server.wait_for_termination()
 
 

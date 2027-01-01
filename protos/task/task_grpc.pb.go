@@ -20,6 +20,7 @@ type TaskSvcClient interface {
 	CreateTask(ctx context.Context, in *CreateTaskRequest, opts ...grpc.CallOption) (*TaskResponse, error)
 	UpdateTask(ctx context.Context, in *UpdateTaskRequest, opts ...grpc.CallOption) (*TaskResponse, error)
 	ListTasks(ctx context.Context, in *ListTasksRequest, opts ...grpc.CallOption) (*ListTasksResponse, error)
+	DeleteTask(ctx context.Context, in *DeleteTaskRequest, opts ...grpc.CallOption) (*TaskResponse, error)
 }
 
 type taskSvcClient struct {
@@ -57,6 +58,15 @@ func (c *taskSvcClient) ListTasks(ctx context.Context, in *ListTasksRequest, opt
 	return out, nil
 }
 
+func (c *taskSvcClient) DeleteTask(ctx context.Context, in *DeleteTaskRequest, opts ...grpc.CallOption) (*TaskResponse, error) {
+	out := new(TaskResponse)
+	err := c.cc.Invoke(ctx, "/demo_task.TaskSvc/deleteTask", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TaskSvcServer is the server API for TaskSvc service.
 // All implementations must embed UnimplementedTaskSvcServer
 // for forward compatibility
@@ -64,6 +74,7 @@ type TaskSvcServer interface {
 	CreateTask(context.Context, *CreateTaskRequest) (*TaskResponse, error)
 	UpdateTask(context.Context, *UpdateTaskRequest) (*TaskResponse, error)
 	ListTasks(context.Context, *ListTasksRequest) (*ListTasksResponse, error)
+	DeleteTask(context.Context, *DeleteTaskRequest) (*TaskResponse, error)
 	mustEmbedUnimplementedTaskSvcServer()
 }
 
@@ -79,6 +90,9 @@ func (UnimplementedTaskSvcServer) UpdateTask(context.Context, *UpdateTaskRequest
 }
 func (UnimplementedTaskSvcServer) ListTasks(context.Context, *ListTasksRequest) (*ListTasksResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTasks not implemented")
+}
+func (UnimplementedTaskSvcServer) DeleteTask(context.Context, *DeleteTaskRequest) (*TaskResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteTask not implemented")
 }
 func (UnimplementedTaskSvcServer) mustEmbedUnimplementedTaskSvcServer() {}
 
@@ -147,6 +161,24 @@ func _TaskSvc_ListTasks_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TaskSvc_DeleteTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteTaskRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TaskSvcServer).DeleteTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/demo_task.TaskSvc/deleteTask",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TaskSvcServer).DeleteTask(ctx, req.(*DeleteTaskRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 var _TaskSvc_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "demo_task.TaskSvc",
 	HandlerType: (*TaskSvcServer)(nil),
@@ -162,6 +194,10 @@ var _TaskSvc_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "listTasks",
 			Handler:    _TaskSvc_ListTasks_Handler,
+		},
+		{
+			MethodName: "deleteTask",
+			Handler:    _TaskSvc_DeleteTask_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

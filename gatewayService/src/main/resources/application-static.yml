@@ -1,0 +1,17 @@
+# Static configuration, for comparison: fixed address, no Eureka.
+eureka:
+  client:
+    enabled: false
+
+spring:
+  cloud:
+    discovery:
+      client:
+        simple:
+          instances:
+            # Used by the aggregation endpoint
+            api-proxy:
+              - uri: ${API_PROXY_URL:http://localhost:9090}
+
+gateway:
+  api-proxy-url: ${API_PROXY_URL:http://localhost:9090}

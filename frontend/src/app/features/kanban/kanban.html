@@ -1,0 +1,118 @@
+<div class="board-heading">
+  <div>
+    <div class="board-eyebrow"><app-icon name="board" /> ESPACE DE TRAVAIL</div>
+    <h1>Kanban</h1>
+    <p>Visualisez l’avancement et déplacez vos tâches entre les colonnes.</p>
+  </div>
+  <button class="primary new-task" [disabled]="!ws.projects().length" (click)="show('createTask')">
+    <app-icon name="plus" /> Nouvelle tâche
+  </button>
+</div>
+
+<section class="overview card" aria-label="Progression des tâches affichées">
+  <div class="overview-icon"><app-icon name="chart" /></div>
+  <div class="overview-copy">
+    <strong>Progression</strong>
+    <span>{{ completed() }} sur {{ visibleTasks().length }} tâche(s) terminée(s)</span>
+  </div>
+  <div class="progress-area">
+    <div class="progress-track" role="progressbar" aria-label="Tâches terminées"
+      [attr.aria-valuenow]="progress()" aria-valuemin="0" aria-valuemax="100">
+      <span [style.width.%]="progress()"></span>
+    </div>
+    <strong>{{ progress() }} %</strong>
+  </div>
+</section>
+
+<div class="board-toolbar">
+  <label class="board-search">
+    <app-icon name="search" />
+    <input placeholder="Rechercher une tâche…" aria-label="Rechercher une tâche"
+      [value]="searchText()" (input)="inputSearch($event)" />
+  </label>
+  <label class="board-filter">
+    <app-icon name="filter" />
+    <select aria-label="Filtrer par projet" [value]="filter()" (change)="chooseFilter($event)">
+      <option value="">Tous les projets</option>
+      @for (project of ws.projects(); track project.id) {
+        <option [value]="project.id" [selected]="filter() === project.id">{{ project.name }}</option>
+      }
+    </select>
+  </label>
+  @if (searchText() || filter()) {
+    <button class="clear-filter" (click)="clearFilters()">Effacer les filtres</button>
+  }
+  <span class="result-count">{{ visibleTasks().length }} tâche(s)</span>
+</div>
+
+@if (ws.error() || error()) {
+  <div class="alert" role="alert">{{ error() || ws.error() }}</div>
+}
+@if (notice()) {
+  <div class="notice" role="status">
+    {{ notice() }}
+    <button class="icon-btn" aria-label="Fermer le message" (click)="notice.set('')"><app-icon name="close" /></button>
+  </div>
+}
+@if (ws.loading() || saving()) {
+  <div class="board-loading" role="status">{{ saving() ? 'Enregistrement du statut…' : 'Chargement du tableau…' }}</div>
+}
+@if (!ws.projects().length && !ws.loading()) {
+  <p class="board-hint">Ouvrez ou créez un projet pour ajouter des tâches.</p>
+}
+
+<div class="board-columns">
+  @for (column of columns(); track column.id) {
+    <section class="board-column" [attr.data-status]="column.id"
+      [class.drop-active]="draggingOver() === column.id"
+      (dragover)="dragOver($event, column.id)" (dragleave)="leaveColumn($event)"
+      (drop)="drop($event, column.id)" [attr.aria-label]="column.label">
+      <header class="column-header">
+        <span class="status-dot" aria-hidden="true"></span>
+        <h2>{{ column.label }}</h2>
+        <span class="column-count">{{ column.tasks.length }}</span>
+      </header>
+      <div class="column-body">
+        @for (task of column.tasks; track task.id) {
+          <article class="task-card" [class.is-dragging]="draggingId() === task.id"
+            [draggable]="!saving()" (dragstart)="dragStart($event, task.id)" (dragend)="dragEnd()">
+            <div class="card-top">
+              <span class="project-label"><app-icon name="folder" /> {{ projectName(task.projectId) }}</span>
+              <span class="grip" aria-hidden="true"><app-icon name="grip" /></span>
+            </div>
+            <h3>{{ task.name }}</h3>
+            @if (task.tagId) {
+              <span class="task-tag"><app-icon name="tag" /> {{ tagName(task.tagId) }}</span>
+            }
+            <div class="card-footer">
+              <span class="assignee" [title]="userName(task.assignedUserId)">
+                <span class="avatar-small">{{ initials(userName(task.assignedUserId)) }}</span>
+                <span class="assignee-name">{{ userName(task.assignedUserId) }}</span>
+              </span>
+              <button class="edit-task" [attr.aria-label]="'Modifier ' + task.name" title="Modifier la tâche"
+                (click)="manage('editTask', task)"><app-icon name="edit" /></button>
+            </div>
+            <select class="status-select" [attr.aria-label]="'Statut de ' + task.name"
+              [disabled]="saving()" (change)="selectStatus($event, task.id)">
+              @for (option of statuses; track option.id) {
+                <option [value]="option.id" [selected]="option.id === (task.status || 'todo')">{{ option.label }}</option>
+              }
+            </select>
+          </article>
+        } @empty {
+          <div class="column-empty">
+            <span><app-icon name="board" /></span>
+            <strong>Aucune tâche</strong>
+            <small>{{ searchText() || filter() ? 'Aucun résultat pour ces filtres.' : 'Déposez une tâche ici.' }}</small>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>
+<p class="board-help"><app-icon name="grip" /> Glissez une carte ou utilisez son menu de statut.</p>
+
+@if (modal()) {
+  <app-dialog [title]="modalTitle()" [fields]="fields()" [busy]="busy()" [error]="error()"
+    (closed)="modal.set('')" (saved)="save($event)" />
+}

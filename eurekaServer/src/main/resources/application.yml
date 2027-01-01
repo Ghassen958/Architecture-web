@@ -1,0 +1,43 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  instance:
+    registry:
+      # Spring's default (1) would disable wait-time-in-ms-when-sync-empty below
+      default-open-for-traffic-count: 0
+  client:
+    # Single server: it does not register with itself or copy a peer's registry
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Self-preservation keeps dead instances when many heartbeats stop at once.
+    # With only a few instances it would hide eviction, so it is off here.
+    # Turn it back on in production.
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 5000
+    # After a restart the registry is empty. Refuse to serve it (HTTP 403) until the
+    # services have registered again, so that clients keep their known instances.
+    # Must be longer than the heartbeat interval.
+    wait-time-in-ms-when-sync-empty: 15000
+    # Clients see registry changes immediately instead of after up to 30 s
+    use-read-only-response-cache: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: eureka-server
+    description: Service registry
+    language: Java / Spring Boot

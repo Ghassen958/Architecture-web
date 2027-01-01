@@ -57,6 +57,10 @@ func authenticate(ctx context.Context, userClient user.UserSvcClient) (string, e
 	req := user.VerifyRequest{Token: token}
 	resp, err := userClient.Verify(ctx, &req)
 	if err != nil {
+		// The user service being down does not mean the token is invalid
+		if status.Code(err) == codes.Unavailable {
+			return "", err
+		}
 		return "", status.Errorf(codes.Unauthenticated, err.Error())
 	}
 	return resp.Id, nil

@@ -1,0 +1,87 @@
+<div class="auth-screen">
+  <section class="auth-intro">
+    <div class="brand">
+      <span class="brand-mark"><i></i><i></i><i></i><i></i></span
+      ><span>Mosaic<small>WORKSPACE</small></span>
+    </div>
+    <div>
+      <div class="eyebrow light">VOTRE ESPACE DE TRAVAIL</div>
+      <h1>Les projets prennent<br />forme ici.</h1>
+      <p>
+        Retrouvez vos projets, organisez vos tâches et suivez votre équipe dans un espace dédié.
+      </p>
+    </div>
+    <div class="auth-art" aria-hidden="true">
+      <div class="auth-board">
+        <div class="auth-board-top"><i></i><i></i><i></i><span>Workspace</span></div>
+        <div class="auth-board-body">
+          <div><b>Projets</b><span class="board-line"></span><span class="board-line short"></span></div>
+          <div><b>Équipe</b><span class="board-line"></span><span class="board-line short"></span></div>
+          <div><b>Activité</b><span class="board-line"></span><span class="board-line short"></span></div>
+        </div>
+      </div>
+      <span class="auth-art-badge"><app-icon name="check" /></span>
+    </div>
+  </section>
+  <section class="auth-form">
+    <div class="auth-inner">
+      <div class="eyebrow">BIENVENUE SUR MOSAIC</div>
+      <h2>{{ register() ? 'Créer un compte' : 'Se connecter' }}</h2>
+      <p class="muted">
+        {{
+          register()
+            ? 'Renseignez vos informations pour rejoindre votre espace.'
+            : 'Accédez à votre espace de travail.'
+        }}
+      </p>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        @if (register()) {
+          <label
+            >Nom complet<input formControlName="name" autocomplete="name" placeholder="Votre nom"
+          /></label>
+          @if (form.controls.name.touched && !form.controls.name.value.trim()) {
+            <small class="field-error">Le nom est requis.</small>
+          }
+        }
+        <label
+          >Adresse e-mail<input
+            formControlName="email"
+            type="email"
+            autocomplete="email"
+            placeholder="vous@entreprise.fr"
+        /></label>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <small class="field-error">Saisissez une adresse e-mail valide.</small>
+        }
+        <label for="auth-password">Mot de passe</label>
+        <div class="password-field">
+          <input id="auth-password" formControlName="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            [attr.autocomplete]="register() ? 'new-password' : 'current-password'"
+            [placeholder]="register() ? 'Au moins 6 caractères' : 'Votre mot de passe'" />
+          <button type="button" class="password-toggle"
+            [attr.aria-label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            [attr.aria-pressed]="showPassword()" (click)="showPassword.set(!showPassword())">
+            <app-icon [name]="showPassword() ? 'eyeOff' : 'eye'" />
+          </button>
+        </div>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+          <small class="field-error">{{ register() ? 'Au moins 6 caractères sont requis.' : 'Le mot de passe est requis.' }}</small>
+        }
+        @if (error()) {
+          <div class="alert" role="alert">{{ error() }}</div>
+        }
+        <button class="primary full" [disabled]="busy()">
+          {{ busy() ? 'Chargement…' : register() ? 'Créer mon compte' : 'Se connecter' }}
+          <app-icon name="arrow" />
+        </button>
+      </form>
+      <p class="auth-switch">
+        {{ register() ? 'Déjà un compte ?' : 'Pas encore de compte ?' }}
+        <button class="text-btn" (click)="toggle()">
+          {{ register() ? 'Connexion' : 'Inscription' }}
+        </button>
+      </p>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1095" width="1600" height="1095" font-family="Segoe UI, Arial, sans-serif"><defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker></defs><rect width="1600" height="1095" fill="#fff"/><text x="40" y="52" font-size="28" font-weight="700" fill="#111827" text-anchor="start">Architecture du projet : gestion de tâches en microservices</text>
+<rect x="460" y="90" width="200" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="560.0" y="123.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Navigateur</text>
+<polyline points="560,142 560,182" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="572" y="168" font-size="14" font-weight="600" fill="#334155" text-anchor="start">HTTP</text>
+<rect x="420" y="186" width="280" height="74" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="560.0" y="219.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Frontend</text>
+<text x="560.0" y="242.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Angular + nginx · :4200</text>
+<polyline points="560,260 560,302" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="572" y="287" font-size="14" font-weight="600" fill="#334155" text-anchor="start">HTTP / JSON + token JWT</text>
+<rect x="310" y="306" width="500" height="136" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="560.0" y="348.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">API Gateway</text>
+<text x="560.0" y="371.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Spring Cloud Gateway (Java) · :8085</text>
+<text x="560.0" y="394.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Routage · Load balancing · Vérification du JWT</text>
+<text x="560.0" y="417.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Rate limiting · Circuit breaker · Agrégation</text>
+<path d="M40,348 v52 a110.0,10 0 0 0 220,0 v-52" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><ellipse cx="150" cy="348" rx="110.0" ry="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="150" y="380" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">Redis</text>
+<text x="150" y="399" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">compteurs du rate limiting</text>
+<polyline points="310,374 264,374" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" marker-start="url(#s)"/>
+<polyline points="560,442 560,488" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="572" y="471" font-size="14" font-weight="600" fill="#334155" text-anchor="start">HTTP</text>
+<rect x="420" y="492" width="280" height="74" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+<text x="560.0" y="525.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Proxy (api-proxy)</text>
+<text x="560.0" y="548.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Go · traduit HTTP en gRPC</text>
+<polyline points="560,566 560,608" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="572" y="593" font-size="14" font-weight="600" fill="#334155" text-anchor="start">gRPC</text>
+<rect x="420" y="612" width="280" height="74" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+<text x="560.0" y="645.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">API (api-service)</text>
+<text x="560.0" y="668.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Go · appelle les services métier</text>
+<rect x="40" y="742" width="1040" height="280" rx="14" fill="#fafafa" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="224" y="768" font-size="15" font-weight="700" fill="#64748b" text-anchor="start">Services métier</text>
+<path d="M200,714 H920" fill="none" stroke="#334155" stroke-width="2.2"/>
+<polyline points="560,686 560,780" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<polyline points="200,713 200,780" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<polyline points="920,713 920,780" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="572" y="706" font-size="14" font-weight="600" fill="#334155" text-anchor="start">gRPC</text>
+<rect x="60" y="784" width="280" height="82" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+<text x="200.0" y="821.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">User Service</text>
+<text x="200.0" y="844.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Node.js · comptes et tokens</text>
+<rect x="420" y="784" width="280" height="82" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2"/>
+<text x="560.0" y="821.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Task Service</text>
+<text x="560.0" y="844.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Ruby · tâches</text>
+<rect x="780" y="784" width="280" height="82" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="920.0" y="821.0" font-size="19" font-weight="700" fill="#1f2937" text-anchor="middle">Project Service</text>
+<text x="920.0" y="844.0" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Python · projets et tags</text>
+<polyline points="420,825 344,825" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<polyline points="700,825 776,825" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="380" y="815" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">gRPC</text>
+<text x="740" y="815" font-size="14" font-weight="600" fill="#334155" text-anchor="middle">gRPC</text>
+<polyline points="200,866 200,920" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<path d="M90,936 v52 a110.0,10 0 0 0 220,0 v-52" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><ellipse cx="200" cy="936" rx="110.0" ry="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="200" y="968" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">MongoDB</text>
+<text x="200" y="987" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">utilisateurs</text>
+<polyline points="560,866 560,920" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<path d="M450,936 v52 a110.0,10 0 0 0 220,0 v-52" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><ellipse cx="560" cy="936" rx="110.0" ry="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="560" y="968" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">PostgreSQL</text>
+<text x="560" y="987" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">tâches</text>
+<polyline points="920,866 920,920" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<path d="M810,936 v52 a110.0,10 0 0 0 220,0 v-52" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><ellipse cx="920" cy="936" rx="110.0" ry="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="920" y="968" font-size="18" font-weight="700" fill="#1f2937" text-anchor="middle">MySQL</text>
+<text x="920" y="987" font-size="14" font-weight="400" fill="#4b5563" text-anchor="middle">projets, tags</text>
+<rect x="1210" y="306" width="350" height="560" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="1385" y="346" font-size="22" font-weight="700" fill="#1f2937" text-anchor="middle">Eureka Server</text>
+<text x="1385" y="372" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Spring Boot (Java) · :8761</text>
+<text x="1385" y="396" font-size="15" font-weight="400" fill="#4b5563" text-anchor="middle">Annuaire des services</text>
+<text x="1236" y="450" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">POST</text>
+<text x="1236" y="473" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start">Enregistrement au démarrage</text>
+<text x="1236" y="522" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">PUT</text>
+<text x="1236" y="545" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start">Heartbeat toutes les 10 s</text>
+<text x="1236" y="594" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">GET</text>
+<text x="1236" y="617" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start">Découverte des instances</text>
+<text x="1236" y="666" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">DELETE</text>
+<text x="1236" y="689" font-size="16" font-weight="400" fill="#1f2937" text-anchor="start">Retrait à l’arrêt propre</text>
+<path d="M1236,728 H1534" stroke="#fdba74" stroke-width="1.5"/>
+<text x="1236" y="762" font-size="16" font-weight="700" fill="#c2410c" text-anchor="start">Éviction en cas de panne</text>
+<text x="1236" y="786" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Sans heartbeat, le bail de 30 s expire</text>
+<text x="1236" y="808" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">et l’instance est retirée.</text>
+<polyline points="814,374 1206,374" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#d)" marker-start="url(#d)"/>
+<polyline points="704,529 1206,529" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#d)" marker-start="url(#d)"/>
+<polyline points="704,649 1206,649" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#d)" marker-start="url(#d)"/>
+<polyline points="1084,825 1206,825" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#d)" marker-start="url(#d)"/>
+<text x="900" y="364" font-size="14" font-weight="600" fill="#c2410c" text-anchor="start">enregistrement + découverte</text>
+<polyline points="60,1062 110,1062" fill="none" stroke="#334155" stroke-width="2.2"  marker-end="url(#s)" />
+<text x="122" y="1067" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Appel (HTTP ou gRPC)</text>
+<polyline points="330,1062 390,1062" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#d)" marker-start="url(#d)"/>
+<text x="402" y="1067" font-size="15" font-weight="400" fill="#1f2937" text-anchor="start">Échange REST avec Eureka (chaque service métier s’enregistre)</text></svg>

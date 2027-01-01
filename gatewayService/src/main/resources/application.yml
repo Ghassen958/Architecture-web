@@ -1,0 +1,100 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: gateway
+  profiles:
+    # "dynamic": routes resolved through Eureka (application-dynamic.yml)
+    # "static": hard-coded addresses, no Eureka (StaticRoutesConfig)
+    default: dynamic
+  cloud:
+    gateway:
+      metrics:
+        enabled: true
+      httpclient:
+        # Applies to every route: no call may wait forever
+        connect-timeout: 1000
+        response-timeout: 4s
+    loadbalancer:
+      cache:
+        ttl: 5s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      connect-timeout: 500ms
+      timeout: 500ms
+
+gateway:
+  # Shared with the user service, which signs the tokens (HS256: 32 characters minimum)
+  token-secret: ${TOKEN_SECRET}
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:4200}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+    register-with-eureka: true
+    fetch-registry: true
+    registry-fetch-interval-seconds: 5
+    # Reports the Actuator health status to Eureka, not just "the process is alive"
+    healthcheck:
+      enabled: true
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
+    lease-renewal-interval-in-seconds: ${EUREKA_HEARTBEAT_SECONDS:30}
+    lease-expiration-duration-in-seconds: ${EUREKA_LEASE_SECONDS:90}
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 6s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway,circuitbreakers
+  endpoint:
+    health:
+      show-components: always
+    gateway:
+      access: read-only
+  health:
+    # The rate limiter lets requests through when Redis is down
+    redis:
+      enabled: false
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: gateway
+    description: Single entry point
+    language: Java / Spring Cloud Gateway
+
+springdoc:
+  swagger-ui:
+    urls:
+      - name: Application (users, projects, tags, tasks)
+        url: /docs/application
+      - name: Gateway (aggregation)
+        url: /v3/api-docs
+
+logging:
+  level:
+    # DEBUG shows the route and the instance chosen for each request
+    org.springframework.cloud.gateway: ${GATEWAY_LOG_LEVEL:INFO}
+    reactor.netty.http.client: ${GATEWAY_LOG_LEVEL:INFO}

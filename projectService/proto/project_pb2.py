@@ -19,10 +19,194 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   syntax='proto3',
   serialized_options=b'Z4github.com/Joker666/microservice-demo/protos/project',
   create_key=_descriptor._internal_create_key,
-  serialized_pb=b'\n\rproject.proto\x12\x0c\x64\x65mo_project\"5\n\x14\x43reateProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\"E\n\x10\x43reateTagRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t\"8\n\x11GetProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x12\n\nproject_id\x18\x02 \x01(\t\"T\n\x0fProjectResponse\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\'\n\x04tags\x18\x03 \x03(\x0b\x32\x19.demo_project.TagResponse\";\n\x0bTagResponse\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t2\xf6\x01\n\nProjectSvc\x12R\n\rcreateProject\x12\".demo_project.CreateProjectRequest\x1a\x1d.demo_project.ProjectResponse\x12\x46\n\tcreateTag\x12\x1e.demo_project.CreateTagRequest\x1a\x19.demo_project.TagResponse\x12L\n\ngetProject\x12\x1f.demo_project.GetProjectRequest\x1a\x1d.demo_project.ProjectResponseB6Z4github.com/Joker666/microservice-demo/protos/projectb\x06proto3'
+  serialized_pb=b'\n\rproject.proto\x12\x0c\x64\x65mo_project\"I\n\x14UpdateProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x12\n\nproject_id\x18\x02 \x01(\t\x12\x0c\n\x04name\x18\x03 \x01(\t\";\n\x14\x44\x65leteProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x12\n\nproject_id\x18\x02 \x01(\t\"U\n\x10UpdateTagRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0e\n\x06tag_id\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t\x12\x0c\n\x04name\x18\x04 \x01(\t\"G\n\x10\x44\x65leteTagRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0e\n\x06tag_id\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t\"5\n\x14\x43reateProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\"E\n\x10\x43reateTagRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t\"8\n\x11GetProjectRequest\x12\x0f\n\x07user_id\x18\x01 \x01(\t\x12\x12\n\nproject_id\x18\x02 \x01(\t\"T\n\x0fProjectResponse\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\'\n\x04tags\x18\x03 \x03(\x0b\x32\x19.demo_project.TagResponse\";\n\x0bTagResponse\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x12\n\nproject_id\x18\x03 \x01(\t2\xae\x04\n\nProjectSvc\x12R\n\rcreateProject\x12\".demo_project.CreateProjectRequest\x1a\x1d.demo_project.ProjectResponse\x12\x46\n\tcreateTag\x12\x1e.demo_project.CreateTagRequest\x1a\x19.demo_project.TagResponse\x12L\n\ngetProject\x12\x1f.demo_project.GetProjectRequest\x1a\x1d.demo_project.ProjectResponse\x12R\n\rupdateProject\x12\".demo_project.UpdateProjectRequest\x1a\x1d.demo_project.ProjectResponse\x12R\n\rdeleteProject\x12\".demo_project.DeleteProjectRequest\x1a\x1d.demo_project.ProjectResponse\x12\x46\n\tupdateTag\x12\x1e.demo_project.UpdateTagRequest\x1a\x19.demo_project.TagResponse\x12\x46\n\tdeleteTag\x12\x1e.demo_project.DeleteTagRequest\x1a\x19.demo_project.TagResponseB6Z4github.com/Joker666/microservice-demo/protos/projectb\x06proto3'
 )
 
 
+
+
+_UPDATEPROJECTREQUEST = _descriptor.Descriptor(
+  name='UpdateProjectRequest',
+  full_name='demo_project.UpdateProjectRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='user_id', full_name='demo_project.UpdateProjectRequest.user_id', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='project_id', full_name='demo_project.UpdateProjectRequest.project_id', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='name', full_name='demo_project.UpdateProjectRequest.name', index=2,
+      number=3, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=31,
+  serialized_end=104,
+)
+
+
+_DELETEPROJECTREQUEST = _descriptor.Descriptor(
+  name='DeleteProjectRequest',
+  full_name='demo_project.DeleteProjectRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='user_id', full_name='demo_project.DeleteProjectRequest.user_id', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='project_id', full_name='demo_project.DeleteProjectRequest.project_id', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=106,
+  serialized_end=165,
+)
+
+
+_UPDATETAGREQUEST = _descriptor.Descriptor(
+  name='UpdateTagRequest',
+  full_name='demo_project.UpdateTagRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='user_id', full_name='demo_project.UpdateTagRequest.user_id', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='tag_id', full_name='demo_project.UpdateTagRequest.tag_id', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='project_id', full_name='demo_project.UpdateTagRequest.project_id', index=2,
+      number=3, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='name', full_name='demo_project.UpdateTagRequest.name', index=3,
+      number=4, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=167,
+  serialized_end=252,
+)
+
+
+_DELETETAGREQUEST = _descriptor.Descriptor(
+  name='DeleteTagRequest',
+  full_name='demo_project.DeleteTagRequest',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  create_key=_descriptor._internal_create_key,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='user_id', full_name='demo_project.DeleteTagRequest.user_id', index=0,
+      number=1, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='tag_id', full_name='demo_project.DeleteTagRequest.tag_id', index=1,
+      number=2, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+    _descriptor.FieldDescriptor(
+      name='project_id', full_name='demo_project.DeleteTagRequest.project_id', index=2,
+      number=3, type=9, cpp_type=9, label=1,
+      has_default_value=False, default_value=b"".decode('utf-8'),
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR,  create_key=_descriptor._internal_create_key),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=254,
+  serialized_end=325,
+)
 
 
 _CREATEPROJECTREQUEST = _descriptor.Descriptor(
@@ -59,8 +243,8 @@ _CREATEPROJECTREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=31,
-  serialized_end=84,
+  serialized_start=327,
+  serialized_end=380,
 )
 
 
@@ -105,8 +289,8 @@ _CREATETAGREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=86,
-  serialized_end=155,
+  serialized_start=382,
+  serialized_end=451,
 )
 
 
@@ -144,8 +328,8 @@ _GETPROJECTREQUEST = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=157,
-  serialized_end=213,
+  serialized_start=453,
+  serialized_end=509,
 )
 
 
@@ -190,8 +374,8 @@ _PROJECTRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=215,
-  serialized_end=299,
+  serialized_start=511,
+  serialized_end=595,
 )
 
 
@@ -236,17 +420,49 @@ _TAGRESPONSE = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=301,
-  serialized_end=360,
+  serialized_start=597,
+  serialized_end=656,
 )
 
 _PROJECTRESPONSE.fields_by_name['tags'].message_type = _TAGRESPONSE
+DESCRIPTOR.message_types_by_name['UpdateProjectRequest'] = _UPDATEPROJECTREQUEST
+DESCRIPTOR.message_types_by_name['DeleteProjectRequest'] = _DELETEPROJECTREQUEST
+DESCRIPTOR.message_types_by_name['UpdateTagRequest'] = _UPDATETAGREQUEST
+DESCRIPTOR.message_types_by_name['DeleteTagRequest'] = _DELETETAGREQUEST
 DESCRIPTOR.message_types_by_name['CreateProjectRequest'] = _CREATEPROJECTREQUEST
 DESCRIPTOR.message_types_by_name['CreateTagRequest'] = _CREATETAGREQUEST
 DESCRIPTOR.message_types_by_name['GetProjectRequest'] = _GETPROJECTREQUEST
 DESCRIPTOR.message_types_by_name['ProjectResponse'] = _PROJECTRESPONSE
 DESCRIPTOR.message_types_by_name['TagResponse'] = _TAGRESPONSE
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
+
+UpdateProjectRequest = _reflection.GeneratedProtocolMessageType('UpdateProjectRequest', (_message.Message,), {
+  'DESCRIPTOR' : _UPDATEPROJECTREQUEST,
+  '__module__' : 'project_pb2'
+  # @@protoc_insertion_point(class_scope:demo_project.UpdateProjectRequest)
+  })
+_sym_db.RegisterMessage(UpdateProjectRequest)
+
+DeleteProjectRequest = _reflection.GeneratedProtocolMessageType('DeleteProjectRequest', (_message.Message,), {
+  'DESCRIPTOR' : _DELETEPROJECTREQUEST,
+  '__module__' : 'project_pb2'
+  # @@protoc_insertion_point(class_scope:demo_project.DeleteProjectRequest)
+  })
+_sym_db.RegisterMessage(DeleteProjectRequest)
+
+UpdateTagRequest = _reflection.GeneratedProtocolMessageType('UpdateTagRequest', (_message.Message,), {
+  'DESCRIPTOR' : _UPDATETAGREQUEST,
+  '__module__' : 'project_pb2'
+  # @@protoc_insertion_point(class_scope:demo_project.UpdateTagRequest)
+  })
+_sym_db.RegisterMessage(UpdateTagRequest)
+
+DeleteTagRequest = _reflection.GeneratedProtocolMessageType('DeleteTagRequest', (_message.Message,), {
+  'DESCRIPTOR' : _DELETETAGREQUEST,
+  '__module__' : 'project_pb2'
+  # @@protoc_insertion_point(class_scope:demo_project.DeleteTagRequest)
+  })
+_sym_db.RegisterMessage(DeleteTagRequest)
 
 CreateProjectRequest = _reflection.GeneratedProtocolMessageType('CreateProjectRequest', (_message.Message,), {
   'DESCRIPTOR' : _CREATEPROJECTREQUEST,
@@ -293,8 +509,8 @@ _PROJECTSVC = _descriptor.ServiceDescriptor(
   index=0,
   serialized_options=None,
   create_key=_descriptor._internal_create_key,
-  serialized_start=363,
-  serialized_end=609,
+  serialized_start=659,
+  serialized_end=1217,
   methods=[
   _descriptor.MethodDescriptor(
     name='createProject',
@@ -323,6 +539,46 @@ _PROJECTSVC = _descriptor.ServiceDescriptor(
     containing_service=None,
     input_type=_GETPROJECTREQUEST,
     output_type=_PROJECTRESPONSE,
+    serialized_options=None,
+    create_key=_descriptor._internal_create_key,
+  ),
+  _descriptor.MethodDescriptor(
+    name='updateProject',
+    full_name='demo_project.ProjectSvc.updateProject',
+    index=3,
+    containing_service=None,
+    input_type=_UPDATEPROJECTREQUEST,
+    output_type=_PROJECTRESPONSE,
+    serialized_options=None,
+    create_key=_descriptor._internal_create_key,
+  ),
+  _descriptor.MethodDescriptor(
+    name='deleteProject',
+    full_name='demo_project.ProjectSvc.deleteProject',
+    index=4,
+    containing_service=None,
+    input_type=_DELETEPROJECTREQUEST,
+    output_type=_PROJECTRESPONSE,
+    serialized_options=None,
+    create_key=_descriptor._internal_create_key,
+  ),
+  _descriptor.MethodDescriptor(
+    name='updateTag',
+    full_name='demo_project.ProjectSvc.updateTag',
+    index=5,
+    containing_service=None,
+    input_type=_UPDATETAGREQUEST,
+    output_type=_TAGRESPONSE,
+    serialized_options=None,
+    create_key=_descriptor._internal_create_key,
+  ),
+  _descriptor.MethodDescriptor(
+    name='deleteTag',
+    full_name='demo_project.ProjectSvc.deleteTag',
+    index=6,
+    containing_service=None,
+    input_type=_DELETETAGREQUEST,
+    output_type=_TAGRESPONSE,
     serialized_options=None,
     create_key=_descriptor._internal_create_key,
   ),

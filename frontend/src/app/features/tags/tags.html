@@ -1,0 +1,87 @@
+<div class="tags-heading">
+  <div>
+    <div class="tags-eyebrow"><app-icon name="tag" /> ESPACE DE TRAVAIL</div>
+    <h1>Tags</h1>
+    <p>Organisez les étiquettes de vos projets et retrouvez les tâches associées.</p>
+  </div>
+  <button class="primary" [disabled]="!ws.projects().length" (click)="show('createTag')">
+    <app-icon name="plus" /> Nouveau tag
+  </button>
+</div>
+
+<section class="tag-summary" aria-label="Résumé des tags chargés">
+  <div><span class="summary-icon blue"><app-icon name="tag" /></span><section><small>Tags</small><strong>{{ ws.tags().length }}</strong></section></div>
+  <div><span class="summary-icon violet"><app-icon name="folder" /></span><section><small>Projets chargés</small><strong>{{ ws.projects().length }}</strong></section></div>
+  <div><span class="summary-icon cyan"><app-icon name="task" /></span><section><small>Tags utilisés</small><strong>{{ usedTags() }}</strong></section></div>
+</section>
+
+@if (notice()) {
+  <div class="notice" role="status">{{ notice() }}
+    <button class="icon-btn" aria-label="Fermer" (click)="notice.set('')"><app-icon name="close" /></button>
+  </div>
+}
+@if (ws.error()) {
+  <div class="alert" role="alert">{{ ws.error() }} <button class="text-btn" (click)="ws.refresh()">Réessayer</button></div>
+}
+
+<div class="tag-toolbar">
+  <label class="tag-search"><app-icon name="search" />
+    <input placeholder="Rechercher un tag ou un projet…" aria-label="Rechercher un tag ou un projet"
+      [value]="searchText()" (input)="inputSearch($event)" />
+  </label>
+  <label class="tag-select"><app-icon name="filter" />
+    <select aria-label="Filtrer par projet" [value]="projectFilter()" (change)="changeProject($event)">
+      <option value="">Tous les projets</option>
+      @for (p of ws.projects(); track p.id) { <option [value]="p.id">{{ p.name }}</option> }
+    </select>
+  </label>
+  <label class="tag-select">
+    <select aria-label="Trier les tags" (change)="changeOrder($event)">
+      <option value="name">Nom A–Z</option>
+      <option value="tasks">Nombre de tâches</option>
+    </select>
+  </label>
+</div>
+<div class="tag-results-heading">
+  <span>{{ visibleTags().length }} tag(s) affiché(s)</span>
+  @if (searchText() || projectFilter()) {
+    <button class="text-btn" (click)="clearFilters()">Effacer les filtres</button>
+  }
+</div>
+@if (ws.loading()) { <div class="loading" role="status">Chargement des tags…</div> }
+<div class="tag-grid">
+  @for (tag of visibleTags(); track tag.id) {
+    <article class="tag-card" [attr.data-tone]="tagTone(tag.name)">
+      <div class="tag-card-top">
+        <span class="tag-symbol"><app-icon name="tag" /></span>
+        <div class="tag-actions">
+          <button class="action-icon" [attr.aria-label]="'Modifier ' + tag.name" title="Modifier" (click)="manage('editTag', tag)"><app-icon name="edit" /></button>
+          <button class="action-icon danger" [attr.aria-label]="'Supprimer ' + tag.name" title="Supprimer" (click)="manage('deleteTag', tag)"><app-icon name="trash" /></button>
+        </div>
+      </div>
+      <h2>{{ tag.name }}</h2>
+      <div class="tag-project"><app-icon name="folder" /> {{ projectName(tag.projectId) }}</div>
+      <div class="tag-card-footer"><app-icon name="task" /> {{ tagTaskCount(tag.id) }} tâche(s) associée(s)</div>
+    </article>
+  }
+</div>
+@if (!visibleTags().length && !ws.loading()) {
+  <section class="tag-empty">
+    <span class="tag-symbol"><app-icon name="tag" /></span>
+    <h2>{{ searchText() || projectFilter() ? 'Aucun résultat' : 'Aucun tag disponible' }}</h2>
+    @if (searchText() || projectFilter()) {
+      <p>Modifiez les filtres pour retrouver vos tags.</p>
+      <button class="secondary" (click)="clearFilters()">Effacer les filtres</button>
+    } @else if (ws.projects().length) {
+      <p>Ajoutez une étiquette à l’un de vos projets chargés.</p>
+      <button class="primary" (click)="show('createTag')"><app-icon name="plus" /> Nouveau tag</button>
+    } @else {
+      <p>Créez ou ouvrez un projet pour pouvoir lui ajouter des tags.</p>
+    }
+  </section>
+}
+@if (modal()) {
+  <app-dialog [title]="modalTitle()" [fields]="fields()" [busy]="busy()" [error]="error()"
+    [description]="deleteDescription()" [confirmLabel]="modal().startsWith('delete') ? 'Supprimer' : 'Valider'"
+    (closed)="modal.set('')" (saved)="save($event)" />
+}

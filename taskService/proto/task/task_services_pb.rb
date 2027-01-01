@@ -17,6 +17,7 @@ module DemoTask
       rpc :createTask, ::DemoTask::CreateTaskRequest, ::DemoTask::TaskResponse
       rpc :updateTask, ::DemoTask::UpdateTaskRequest, ::DemoTask::TaskResponse
       rpc :listTasks, ::DemoTask::ListTasksRequest, ::DemoTask::ListTasksResponse
+      rpc :deleteTask, ::DemoTask::DeleteTaskRequest, ::DemoTask::TaskResponse
     end
 
     Stub = Service.rpc_stub_class

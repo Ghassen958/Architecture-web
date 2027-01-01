@@ -8,6 +8,31 @@ service ProjectSvc {
     rpc createProject (CreateProjectRequest) returns (ProjectResponse);
     rpc createTag (CreateTagRequest) returns (TagResponse);
     rpc getProject(GetProjectRequest) returns (ProjectResponse);
+    rpc updateProject(UpdateProjectRequest) returns (ProjectResponse);
+    rpc deleteProject(DeleteProjectRequest) returns (ProjectResponse);
+    rpc updateTag(UpdateTagRequest) returns (TagResponse);
+    rpc deleteTag(DeleteTagRequest) returns (TagResponse);
+}
+
+message UpdateProjectRequest {
+    string user_id = 1;
+    string project_id = 2;
+    string name = 3;
+}
+message DeleteProjectRequest {
+    string user_id = 1;
+    string project_id = 2;
+}
+message UpdateTagRequest {
+    string user_id = 1;
+    string tag_id = 2;
+    string project_id = 3;
+    string name = 4;
+}
+message DeleteTagRequest {
+    string user_id = 1;
+    string tag_id = 2;
+    string project_id = 3;
 }
 
 message CreateProjectRequest {

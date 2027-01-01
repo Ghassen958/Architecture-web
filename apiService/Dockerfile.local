@@ -1,0 +1,11 @@
+# Builds the API/gateway against the protos folder of this repository instead of
+# the older version published on GitHub (which lacks the tag/task/project routes).
+FROM golang:1.15 AS builder
+WORKDIR /src/apiService
+COPY --from=protos . /src/protos/
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
+    go mod edit -replace=github.com/Joker666/microservice-demo/protos=/src/protos \
+    && CGO_ENABLED=0 GO111MODULE=on go build -mod=mod -o /usr/local/bin/apiService .
+EXPOSE 50059
+ENTRYPOINT ["apiService"]

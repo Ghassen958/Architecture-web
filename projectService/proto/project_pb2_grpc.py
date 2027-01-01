@@ -29,6 +29,26 @@ class ProjectSvcStub(object):
                 request_serializer=project__pb2.GetProjectRequest.SerializeToString,
                 response_deserializer=project__pb2.ProjectResponse.FromString,
                 )
+        self.updateProject = channel.unary_unary(
+                '/demo_project.ProjectSvc/updateProject',
+                request_serializer=project__pb2.UpdateProjectRequest.SerializeToString,
+                response_deserializer=project__pb2.ProjectResponse.FromString,
+                )
+        self.deleteProject = channel.unary_unary(
+                '/demo_project.ProjectSvc/deleteProject',
+                request_serializer=project__pb2.DeleteProjectRequest.SerializeToString,
+                response_deserializer=project__pb2.ProjectResponse.FromString,
+                )
+        self.updateTag = channel.unary_unary(
+                '/demo_project.ProjectSvc/updateTag',
+                request_serializer=project__pb2.UpdateTagRequest.SerializeToString,
+                response_deserializer=project__pb2.TagResponse.FromString,
+                )
+        self.deleteTag = channel.unary_unary(
+                '/demo_project.ProjectSvc/deleteTag',
+                request_serializer=project__pb2.DeleteTagRequest.SerializeToString,
+                response_deserializer=project__pb2.TagResponse.FromString,
+                )
 
 
 class ProjectSvcServicer(object):
@@ -52,6 +72,30 @@ class ProjectSvcServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def updateProject(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def deleteProject(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def updateTag(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def deleteTag(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_ProjectSvcServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -69,6 +113,26 @@ def add_ProjectSvcServicer_to_server(servicer, server):
                     servicer.getProject,
                     request_deserializer=project__pb2.GetProjectRequest.FromString,
                     response_serializer=project__pb2.ProjectResponse.SerializeToString,
+            ),
+            'updateProject': grpc.unary_unary_rpc_method_handler(
+                    servicer.updateProject,
+                    request_deserializer=project__pb2.UpdateProjectRequest.FromString,
+                    response_serializer=project__pb2.ProjectResponse.SerializeToString,
+            ),
+            'deleteProject': grpc.unary_unary_rpc_method_handler(
+                    servicer.deleteProject,
+                    request_deserializer=project__pb2.DeleteProjectRequest.FromString,
+                    response_serializer=project__pb2.ProjectResponse.SerializeToString,
+            ),
+            'updateTag': grpc.unary_unary_rpc_method_handler(
+                    servicer.updateTag,
+                    request_deserializer=project__pb2.UpdateTagRequest.FromString,
+                    response_serializer=project__pb2.TagResponse.SerializeToString,
+            ),
+            'deleteTag': grpc.unary_unary_rpc_method_handler(
+                    servicer.deleteTag,
+                    request_deserializer=project__pb2.DeleteTagRequest.FromString,
+                    response_serializer=project__pb2.TagResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -128,5 +192,73 @@ class ProjectSvc(object):
         return grpc.experimental.unary_unary(request, target, '/demo_project.ProjectSvc/getProject',
             project__pb2.GetProjectRequest.SerializeToString,
             project__pb2.ProjectResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def updateProject(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/demo_project.ProjectSvc/updateProject',
+            project__pb2.UpdateProjectRequest.SerializeToString,
+            project__pb2.ProjectResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def deleteProject(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/demo_project.ProjectSvc/deleteProject',
+            project__pb2.DeleteProjectRequest.SerializeToString,
+            project__pb2.ProjectResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def updateTag(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/demo_project.ProjectSvc/updateTag',
+            project__pb2.UpdateTagRequest.SerializeToString,
+            project__pb2.TagResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def deleteTag(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/demo_project.ProjectSvc/deleteTag',
+            project__pb2.DeleteTagRequest.SerializeToString,
+            project__pb2.TagResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)

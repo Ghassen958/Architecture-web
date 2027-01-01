@@ -10,6 +10,21 @@ import "project/project.proto";
 import "task/task.proto";
 
 service API {
+    rpc UpdateProject (demo_project.UpdateProjectRequest) returns (demo_project.ProjectResponse) {
+        option (google.api.http) = { post: "/v1/project/{project_id}/update" body: "*" };
+    }
+    rpc DeleteProject (demo_project.DeleteProjectRequest) returns (demo_project.ProjectResponse) {
+        option (google.api.http) = { post: "/v1/project/{project_id}/delete" body: "*" };
+    }
+    rpc UpdateTag (demo_project.UpdateTagRequest) returns (demo_project.TagResponse) {
+        option (google.api.http) = { post: "/v1/project/{project_id}/tag/{tag_id}/update" body: "*" };
+    }
+    rpc DeleteTag (demo_project.DeleteTagRequest) returns (demo_project.TagResponse) {
+        option (google.api.http) = { post: "/v1/project/{project_id}/tag/{tag_id}/delete" body: "*" };
+    }
+    rpc DeleteTask (demo_task.DeleteTaskRequest) returns (demo_task.TaskResponse) {
+        option (google.api.http) = { post: "/v1/task/{task_id}/delete" body: "*" };
+    }
     // RegisterUser creates user
     rpc RegisterUser (demo_user.RegisterRequest) returns (demo_user.UserResponse) {
         option (google.api.http) = {
@@ -30,6 +45,14 @@ service API {
     rpc CreateProject (demo_project.CreateProjectRequest) returns (demo_project.ProjectResponse) {
         option (google.api.http) = {
             post: "/v1/project/create"
+            body: "*"
+        };
+    }
+
+    // CreateTag creates a tag for a project
+    rpc CreateTag (demo_project.CreateTagRequest) returns (demo_project.TagResponse) {
+        option (google.api.http) = {
+            post: "/v1/project/{project_id}/tag/create"
             body: "*"
         };
     }
